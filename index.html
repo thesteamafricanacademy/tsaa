@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Steam African Academy — Human-Above-AI Learning &amp; Research</title>
+  <title>The Steam African Academy | African-Centred Institution</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
@@ -85,13 +85,6 @@
       position: relative;
     }
 
-    .brand-cluster {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      min-width: 0;
-    }
-
     .brand {
       display: flex;
       align-items: center;
@@ -102,9 +95,9 @@
     }
 
     .brand-logo-img {
-      height: clamp(88px, 12vw, 128px);
+      height: clamp(46px, 6.5vw, 66px);
       width: auto;
-      max-width: clamp(240px, 52vw, 440px);
+      max-width: clamp(160px, 34vw, 260px);
       object-fit: contain;
       display: none;
       flex-shrink: 0;
@@ -157,9 +150,6 @@
 
     .nav-btn {
       appearance: none;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
       border: 1px solid rgba(148, 163, 184, 0.25);
       background: rgba(255, 255, 255, 0.05);
       color: #e2e8f0;
@@ -177,7 +167,6 @@
       background: rgba(79, 110, 247, 0.24);
       border-color: var(--logo-blue-bright);
       color: #ffffff;
-      text-decoration: none;
     }
 
     .nav-btn.active {
@@ -186,18 +175,17 @@
       color: #ffffff;
     }
 
-    .nav-btn.webinars-highlight {
-      background: var(--lime);
-      border-color: var(--lime);
-      color: #0f172a;
-      text-decoration: none;
+    .nav-btn.home-pill {
+      background: rgba(132, 204, 22, 0.18);
+      color: #bef264;
+      border-color: rgba(132, 204, 22, 0.48);
+      display: none;
     }
 
-    .nav-btn.webinars-highlight:hover {
-      background: #65a30d;
-      border-color: #65a30d;
-      color: #ffffff;
-      text-decoration: none;
+    .nav-btn.home-pill.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
     }
 
     .nav-btn.vacancy-highlight {
@@ -211,28 +199,30 @@
       color: #ffffff;
       border-color: var(--coral);
     }
-
-    .theme-toggle {
-      appearance: none;
-      border: 1px solid rgba(148, 163, 184, 0.32);
-      background: rgba(255, 255, 255, 0.08);
-      color: #f8fafc;
-      font-size: 1.05rem;
-      line-height: 1;
-      width: 38px;
-      height: 38px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: background 0.18s ease, border-color 0.18s ease;
+    .nav-btn.webinars-highlight {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #0f172a;
     }
 
-    .theme-toggle:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: var(--logo-blue-bright);
+    .nav-btn.webinars-highlight:hover {
+      background: #65a30d;
+      border-color: #65a30d;
+      color: #ffffff;
+      }
+        
+    .theme-toggle {
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-family: "Source Sans 3", sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.45rem 0.72rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .mobile-menu-toggle {
@@ -251,7 +241,7 @@
       gap: 0.4rem;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 900px) {
       .mobile-menu-toggle {
         display: inline-flex;
       }
@@ -378,6 +368,20 @@
       }
     }
 
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(9, 13, 22, 0.65);
+      border: 1px solid rgba(132, 204, 22, 0.55);
+      color: #ecfccb;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.34rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.95rem;
+    }
+
     .hero h1 {
       font-size: clamp(1.9rem, 3.8vw, 2.85rem);
       line-height: 1.14;
@@ -398,7 +402,7 @@
       flex-wrap: wrap;
     }
 
-    /* Resized Hero Showcase Image Card */
+    /* Resized Hero Showcase Image Card (fits the hero cleanly without repeating the logo) */
     .hero-showcase-card {
       background: rgba(9, 13, 22, 0.78);
       border: 1px solid rgba(148, 163, 184, 0.28);
@@ -786,7 +790,7 @@
       background: var(--surface);
       border: 2px solid var(--logo-blue);
       border-radius: var(--radius);
-      padding: 1.5rem;
+      padding: 1.4rem;
       box-shadow: 0 24px 60px rgba(9, 13, 22, 0.45);
     }
 
@@ -894,7 +898,7 @@
     }
 
     .footer-logo-img {
-      height: 88px;
+      height: 56px;
       width: auto;
       object-fit: contain;
       display: none;
@@ -922,42 +926,42 @@
 <body>
   <header>
     <div class="nav-wrap">
-      <div class="brand-cluster">
-        <a href="#home" class="brand" data-nav="home">
-          <img id="headerLogoImg" class="brand-logo-img" alt="The Steam African Academy Logo" />
-          <span class="brand-wordmark" id="headerBrandWordmark">
-            <span class="brand-steam">THE STEAM</span>
-            <span class="brand-academy">AFRICAN ACADEMY</span>
-          </span>
-        </a>
-
-        <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Toggle Light or Dark Mode" title="Switch Theme">
-          &#9790;
-        </button>
-      </div>
+      <a href="#home" class="brand" data-nav="home">
+        <img id="headerLogoImg" class="brand-logo-img" alt="The Steam African Academy Logo" />
+        <span class="brand-wordmark" id="headerBrandWordmark">
+          <span class="brand-steam">THE STEAM</span>
+          <span class="brand-academy">AFRICAN ACADEMY</span>
+        </span>
+      </a>
 
       <div class="header-controls">
+        <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Toggle Light or Dark Mode">
+          Dark Mode
+        </button>
+
         <button type="button" class="mobile-menu-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="mainNavMenu">
           Menu &#9662;
         </button>
-
-        <!-- Main Navigation: Tutorials (1), Publishing (2), Media (3), Webinars (4), Vacancy (5) -->
+      
+     <!-- Main Navigation with Lime Webinars link & Vacancy as Button 5 -->
         <nav class="nav-actions" id="mainNavMenu" aria-label="Main Navigation">
+          <button type="button" class="nav-btn home-pill" id="topHomeBtn" data-nav="home">&larr; Home</button>
           <button type="button" class="nav-btn" data-nav="tutorials" data-nav-index="1">Tutorials</button>
           <button type="button" class="nav-btn" data-nav="publishing" data-nav-index="2">Publishing</button>
           <button type="button" class="nav-btn" data-nav="media" data-nav-index="3">Media</button>
-          <a href="https://thesteamwebinars.netlify.app" target="_blank" rel="noopener noreferrer" class="nav-btn webinars-highlight" data-nav-index="4">Webinars &nearr;</a>
+          <a href="https://thesteamwebinars.netlify.app" target="_blank" rel="noopener noreferrer" class="nav-btn webinars-highlight" data-nav-index="4">Webinars</a>
           <button type="button" class="nav-btn vacancy-highlight" data-nav="vacancy" data-nav-index="5">Vacancy</button>
         </nav>
+        
       </div>
     </div>
   </header>
 
   <main>
-    <!-- In-Page Top Bar with Home Button (shown on subpages only) -->
+    <!-- Sub-page navigation bar with Home button -->
     <div class="subpage-bar" id="subpageBar">
       <div class="breadcrumb">Viewing: <strong id="currentPageLabel">Tutorials</strong></div>
-      <button type="button" class="btn btn-outline" data-nav="home">&larr; Home</button>
+      <button type="button" class="btn btn-outline" data-nav="home">&larr; Back to Home</button>
     </div>
 
     <!-- VIEW 1: HOME / OVERVIEW -->
@@ -1037,34 +1041,34 @@
           </article>
         </div>
       </div>
-
-      <!-- ABOUT SECTION & TEAM LEADERS (Homepage Only) -->
-      <div class="section">
-        <div class="section-head">
-          <div>
-            <h2>About The Steam African Academy</h2>
-            <p>A youth-led scholarly community built on African reasoning, rigour, and accessible academic mentorship.</p>
-          </div>
-        </div>
-
-        <div class="about-card">
-          <p style="margin-bottom: 0.75rem; color: var(--ink); font-size: 1.02rem;">
-            <strong>The Steam African Academy</strong> exists to keep human judgement, curiosity, and ethical responsibility at the centre of higher learning and research. While artificial intelligence can assist with routine tasks, real scholarship demands critical questioning, verifiable sources, and lived African context.
-          </p>
-          <p style="margin-bottom: 0; color: var(--muted); font-size: 0.98rem;">
-            Through small-group tutorials, live webinars via <strong>The Steam Webinars</strong>, peer-reviewed research publishing, and cultural storytelling, we equip students, emerging scholars, and communities to think independently and publish with integrity.
-          </p>
-        </div>
-
-        <div class="section-head" style="margin-top: 1.5rem;">
-          <div>
-            <h3>Leadership Team</h3>
-            <p>Meet the academic and editorial leads guiding the Academy.</p>
-          </div>
-        </div>
-        <div class="grid-3" id="teamLeadersGrid"></div>
-      </div>
     </section>
+
+    <!-- ABOUT SECTION & TEAM LEADERS -->
+    <div class="section">
+      <div class="section-head">
+        <div>
+          <h2>About The Steam African Academy</h2>
+          <p>A youth-led scholarly community built on African reasoning, rigour, and accessible academic mentorship.</p>
+        </div>
+      </div>
+
+      <div class="about-card">
+        <p style="margin-bottom: 0.75rem; color: var(--ink); font-size: 1.02rem;">
+          <strong>The Steam African Academy</strong> exists to keep human judgement, curiosity, and ethical responsibility at the centre of higher learning and research. While artificial intelligence can assist with routine tasks, real scholarship demands critical questioning, verifiable sources, and lived African context.
+        </p>
+        <p style="margin-bottom: 0; color: var(--muted); font-size: 0.98rem;">
+          Through small-group tutorials, live webinars via <strong>The Steam Webinars</strong>, peer-reviewed research publishing, and cultural storytelling, we equip students, emerging scholars, and communities to think independently and publish with integrity.
+        </p>
+      </div>
+
+      <div class="section-head" style="margin-top: 1.5rem;">
+        <div>
+          <h3>Leadership Team</h3>
+          <p>Meet the academic and editorial leads guiding the Academy.</p>
+        </div>
+      </div>
+      <div class="grid-3" id="teamLeadersGrid"></div>
+    </div>
 
     <!-- VIEW 2: TUTORIALS -->
     <section id="view-tutorials" class="view">
@@ -1368,7 +1372,7 @@
             <span class="tag tag-cobalt">Direct EFT Payment Details</span>
             <h3 id="paymentContextTitle">Direct Bank Transfer Instructions</h3>
           </div>
-          <button type="button" class="btn btn-outline" id="closePaymentBoxBtn">Close</button>
+          <button type="button" class="btn btn-outline" id="closePaymentBoxBtn">Hide Details</button>
         </div>
 
         <div style="margin-top: 0.45rem;">
@@ -1448,7 +1452,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; <span id="yearSpan">2026</span> The Steam African Academy. All rights reserved.</span>
+      <span>&copy; <span id="yearSpan">2026</span> © The Steam African Academy. All rights reserved.</span>
       <span>Payment Reference: Surname + Initials</span>
     </div>
   </footer>
@@ -1467,7 +1471,7 @@
         heroBackdropImage: "hero.jpg",
 
         // Upload a separate image for the hero card (resized to fit the hero cleanly):
-        heroShowcaseImage: "images/hero-showcase.jpg",
+        heroShowcaseImage: "hero.jpg",
 
         // Policy & Guideline PDFs in your repository:
         policies: {
@@ -1496,7 +1500,7 @@
             role: "Head of Marketing & Communications",
             bio: "Oversees media publishing, outreach, and communications.",
             photo: "images/leader-3.jpg"
-          }
+          },
         ]
       };
 
@@ -1599,32 +1603,21 @@
       });
 
       /* =====================================================================
-         4. LIGHT / DARK MODE PERSISTENCE (Sun & Moon Icon Next to Logo)
+         4. LIGHT / DARK MODE PERSISTENCE (Light initial, saved in localStorage)
          ===================================================================== */
       const themeToggleBtn = document.getElementById("themeToggleBtn");
-      const SUN_ICON = "&#9728;";
-      const MOON_ICON = "&#9790;";
-
-      function syncThemeButtonIcon(isDark) {
-        themeToggleBtn.innerHTML = isDark ? SUN_ICON : MOON_ICON;
-        themeToggleBtn.setAttribute(
-          "aria-label",
-          isDark ? "Switch to Light Mode" : "Switch to Dark Mode"
-        );
-      }
-
       const savedTheme = localStorage.getItem("tsaa_theme");
       if (savedTheme === "dark") {
         document.body.classList.add("dark-mode");
-        syncThemeButtonIcon(true);
+        themeToggleBtn.textContent = "Light Mode";
       } else {
-        syncThemeButtonIcon(false);
+        themeToggleBtn.textContent = "Dark Mode";
       }
 
       themeToggleBtn.addEventListener("click", () => {
         const isDark = document.body.classList.toggle("dark-mode");
         localStorage.setItem("tsaa_theme", isDark ? "dark" : "light");
-        syncThemeButtonIcon(isDark);
+        themeToggleBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
       });
 
       /* =====================================================================
@@ -1656,6 +1649,7 @@
       };
 
       const navButtons = Array.from(document.querySelectorAll(".nav-btn[data-nav]"));
+      const topHomeBtn = document.getElementById("topHomeBtn");
       const subpageBar = document.getElementById("subpageBar");
       const currentPageLabel = document.getElementById("currentPageLabel");
 
@@ -1668,10 +1662,13 @@
 
         navButtons.forEach((btn) => {
           const target = btn.getAttribute("data-nav");
-          btn.classList.toggle("active", target === viewName);
+          if (!btn.classList.contains("home-pill")) {
+            btn.classList.toggle("active", target === viewName);
+          }
         });
 
         const isSubpage = viewName !== "home";
+        topHomeBtn.classList.toggle("visible", isSubpage);
         subpageBar.classList.toggle("visible", isSubpage);
         currentPageLabel.textContent = pageLabels[viewName] || viewName;
 
@@ -1881,8 +1878,8 @@
       const DEFAULT_POSTS = [
         {
           id: "seed-1",
-          author: "The Steam African Academy",
-          date: "2026",
+          author: "Mapitsi Moeng",
+          date: "November 2026",
           title: "How Social Media Shapes the Brain and Social Well-Being",
           body: "An introductory conversation on the overly use of social media and its effects on the mind and interaction with others.",
           mediaUrl: "https://youtu.be/V7XEMsnl_9Y?si=p-xWH0rFX5TNsdBH"
@@ -1890,7 +1887,7 @@
         {
           id: "seed-2",
           author: "Editorial Desk",
-          date: "2026",
+          date: " December 2026",
           title: "Editorial Standard: News & Cultural Stories",
           body: "Every news brief and cultural documentary published by the Academy undergoes direct human verification and primary-source confirmation prior to release.",
           mediaUrl: ""
