@@ -199,7 +199,18 @@
       color: #ffffff;
       border-color: var(--coral);
     }
+    .nav-btn.webinars-highlight {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #0f172a;
+    }
 
+    .nav-btn.webinars-highlight:hover {
+      background: #65a30d;
+      border-color: #65a30d;
+      color: #ffffff;
+      }
+        
     .theme-toggle {
       appearance: none;
       border: 1px solid rgba(148, 163, 184, 0.3);
@@ -916,15 +927,17 @@
         <button type="button" class="mobile-menu-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="mainNavMenu">
           Menu &#9662;
         </button>
-
-        <!-- 5-button navigation with Vacancy as Button 5 + Home pill on sub-pages -->
+      
+     <!-- Main Navigation with Lime Webinars link & Vacancy as Button 5 -->
         <nav class="nav-actions" id="mainNavMenu" aria-label="Main Navigation">
           <button type="button" class="nav-btn home-pill" id="topHomeBtn" data-nav="home">&larr; Home</button>
-          <button type="button" class="nav-btn" data-nav="tutorials" data-nav-index="2">Tutorials</button>
-          <button type="button" class="nav-btn" data-nav="publishing" data-nav-index="3">Publishing</button>
-          <button type="button" class="nav-btn" data-nav="media" data-nav-index="4">Media</button>
-          <button type="button" class="nav-btn" data-nav="vacancy" data-nav-index="5">Vacancy</button>
+          <button type="button" class="nav-btn" data-nav="tutorials" data-nav-index="1">Tutorials</button>
+          <button type="button" class="nav-btn" data-nav="publishing" data-nav-index="2">Publishing</button>
+          <button type="button" class="nav-btn" data-nav="media" data-nav-index="3">Media</button>
+          <a href="https://thesteamwebinars.netlify.app" target="_blank" rel="noopener noreferrer" class="nav-btn webinars-highlight" data-nav-index="4">Webinars &nearr;</a>
+          <button type="button" class="nav-btn vacancy-highlight" data-nav="vacancy" data-nav-index="5">Vacancy</button>
         </nav>
+        
       </div>
     </div>
   </header>
