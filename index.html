@@ -95,18 +95,26 @@
     }
 
     .brand-logo-img {
-      height: clamp(36px, 5vw, 50px);
+      height: clamp(46px, 6.5vw, 66px);
       width: auto;
-      max-width: clamp(130px, 28vw, 220px);
+      max-width: clamp(160px, 34vw, 260px);
       object-fit: contain;
-      display: block;
+      display: none;
       flex-shrink: 0;
+    }
+
+    .brand-logo-img.loaded {
+      display: block;
     }
 
     .brand-wordmark {
       display: flex;
       flex-direction: column;
       line-height: 1.06;
+    }
+
+    .brand-wordmark.hidden-by-logo {
+      display: none;
     }
 
     .brand-steam {
@@ -383,43 +391,26 @@
       flex-wrap: wrap;
     }
 
-    .hero-logo-card {
-      background: rgba(9, 13, 22, 0.88);
+    /* Resized Hero Showcase Image Card (fits the hero cleanly without repeating the logo) */
+    .hero-showcase-card {
+      background: rgba(9, 13, 22, 0.78);
       border: 1px solid rgba(148, 163, 184, 0.28);
       border-radius: 18px;
-      padding: 1.4rem 1.25rem;
+      padding: 0.65rem;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      text-align: center;
-      gap: 0.75rem;
+      justify-content: center;
+      max-height: 230px;
+      overflow: hidden;
     }
 
-    .hero-logo-img {
-      width: min(210px, 70%);
-      height: auto;
-      max-height: 140px;
-      object-fit: contain;
+    .hero-showcase-img {
+      width: 100%;
+      height: 210px;
+      max-height: 210px;
+      object-fit: cover;
+      border-radius: 13px;
       display: block;
-    }
-
-    .hero-wordmark-steam {
-      font-family: "Source Sans 3", sans-serif;
-      font-weight: 800;
-      font-size: 1.4rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #ffffff;
-      line-height: 1.05;
-    }
-
-    .hero-wordmark-academy {
-      font-family: "Source Sans 3", sans-serif;
-      font-weight: 800;
-      font-size: 0.92rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--logo-blue-bright);
     }
 
     /* Buttons */
@@ -698,11 +689,11 @@
 
     .media-picture {
       width: 100%;
-      height: 220px;
-      object-fit: cover;
+      height: auto;
+      max-width: 100%;
+      display: block;
       border-radius: 12px;
       margin-bottom: 0.85rem;
-      display: block;
     }
 
     .media-status-banner {
@@ -881,11 +872,15 @@
     }
 
     .footer-logo-img {
-      height: 44px;
+      height: 56px;
       width: auto;
       object-fit: contain;
-      display: block;
+      display: none;
       margin-bottom: 0.6rem;
+    }
+
+    .footer-logo-img.loaded {
+      display: block;
     }
 
     .footer-bottom {
@@ -907,7 +902,7 @@
     <div class="nav-wrap">
       <a href="#home" class="brand" data-nav="home">
         <img id="headerLogoImg" class="brand-logo-img" alt="The Steam African Academy Logo" />
-        <span class="brand-wordmark">
+        <span class="brand-wordmark" id="headerBrandWordmark">
           <span class="brand-steam">THE STEAM</span>
           <span class="brand-academy">AFRICAN ACADEMY</span>
         </span>
@@ -964,17 +959,12 @@
             </div>
           </div>
 
-          <div class="hero-logo-card">
-            <img id="heroLogoImg" href="" class="hero-logo-img" alt="The Steam African Academy Emblem" />
-            <div>
-              <div class="hero-wordmark-steam">THE STEAM</div>
-              <div class="hero-wordmark-academy">AFRICAN ACADEMY</div>
-            </div>
+          <div class="hero-showcase-card" id="heroShowcaseCard">
+            <img id="heroShowcaseImg" class="hero-showcase-img" alt="The Steam African Academy Showcase" />
           </div>
         </div>
       </div>
 
-      
       <!-- CORE PILLARS -->
       <div class="section">
         <div class="section-head">
@@ -1026,32 +1016,31 @@
     </section>
 
     <!-- ABOUT SECTION & TEAM LEADERS -->
-      <div class="section">
-        <div class="section-head">
-          <div>
-            <h2>About The Steam African Academy</h2>
-            <p>A youth-led scholarly community built on African reasoning, rigour, and accessible academic mentorship.</p>
-          </div>
+    <div class="section">
+      <div class="section-head">
+        <div>
+          <h2>About The Steam African Academy</h2>
+          <p>A youth-led scholarly community built on African reasoning, rigour, and accessible academic mentorship.</p>
         </div>
-
-        <div class="about-card">
-          <p style="margin-bottom: 0.75rem; color: var(--ink); font-size: 1.02rem;">
-            <strong>The Steam African Academy</strong> exists to keep human judgement, curiosity, and ethical responsibility at the centre of higher learning and research. While artificial intelligence can assist with routine tasks, real scholarship demands critical questioning, verifiable sources, and lived African context.
-          </p>
-          <p style="margin-bottom: 0; color: var(--muted); font-size: 0.98rem;">
-            Through small-group tutorials, live webinars via <strong>The Steam Webinars</strong>, peer-reviewed research publishing, and cultural storytelling, we equip students, emerging scholars, and communities to think independently and publish with integrity.
-          </p>
-        </div>
-
-        <div class="section-head" style="margin-top: 1.5rem;">
-          <div>
-            <h3>Leadership Team</h3>
-            <p>Meet the academic and editorial leads guiding the Academy.</p>
-          </div>
-        </div>
-        <div class="grid-3" id="teamLeadersGrid"></div>
       </div>
-    
+
+      <div class="about-card">
+        <p style="margin-bottom: 0.75rem; color: var(--ink); font-size: 1.02rem;">
+          <strong>The Steam African Academy</strong> exists to keep human judgement, curiosity, and ethical responsibility at the centre of higher learning and research. While artificial intelligence can assist with routine tasks, real scholarship demands critical questioning, verifiable sources, and lived African context.
+        </p>
+        <p style="margin-bottom: 0; color: var(--muted); font-size: 0.98rem;">
+          Through small-group tutorials, live webinars via <strong>The Steam Webinars</strong>, peer-reviewed research publishing, and cultural storytelling, we equip students, emerging scholars, and communities to think independently and publish with integrity.
+        </p>
+      </div>
+
+      <div class="section-head" style="margin-top: 1.5rem;">
+        <div>
+          <h3>Leadership Team</h3>
+          <p>Meet the academic and editorial leads guiding the Academy.</p>
+        </div>
+      </div>
+      <div class="grid-3" id="teamLeadersGrid"></div>
+    </div>
 
     <!-- VIEW 2: TUTORIALS -->
     <section id="view-tutorials" class="view">
@@ -1251,7 +1240,7 @@
         <div id="teamLoginFormWrap">
           <span class="tag tag-cobalt">Team Access</span>
           <h3>Team Member Login</h3>
-          <p>Sign in with your assigned team credentials to publish videos, photo glleries, or write posts.</p>
+          <p>Sign in with your assigned team credentials to publish videos, photo galleries, or write posts.</p>
           <div class="notice-error" id="loginErrorBox"></div>
           <form id="teamLoginForm">
             <div class="form-grid">
@@ -1451,6 +1440,9 @@
         // Upload an introductory hero backdrop picture into your repository (fades to bottom):
         heroBackdropImage: "hero.jpg",
 
+        // Upload a separate image for the hero card (resized to fit the hero cleanly):
+        heroShowcaseImage: "hero.jpg",
+
         // Policy & Guideline PDFs in your repository:
         policies: {
           tutorials: "docs/tutorials-policy-guidelines.pdf",
@@ -1507,13 +1499,44 @@
       /* =====================================================================
          3. APPLY REPOSITORY IMAGES & POLICY LINKS
          ===================================================================== */
-      ["headerLogoImg", "heroLogoImg", "footerLogoImg"].forEach((id) => {
-        const img = document.getElementById(id);
-        if (img) {
-          img.src = REPOSITORY_ASSETS.logoPng;
-          img.onerror = () => { img.style.display = "none"; };
-        }
-      });
+      const headerLogoImg = document.getElementById("headerLogoImg");
+      const headerBrandWordmark = document.getElementById("headerBrandWordmark");
+      const footerLogoImg = document.getElementById("footerLogoImg");
+
+      function configureLogoImage(imgEl, wordmarkEl) {
+        if (!imgEl || !REPOSITORY_ASSETS.logoPng) return;
+        imgEl.onload = () => {
+          imgEl.classList.add("loaded");
+          if (wordmarkEl) {
+            wordmarkEl.classList.add("hidden-by-logo");
+          }
+        };
+        imgEl.onerror = () => {
+          imgEl.classList.remove("loaded");
+          imgEl.style.display = "none";
+          if (wordmarkEl) {
+            wordmarkEl.classList.remove("hidden-by-logo");
+          }
+        };
+        imgEl.src = REPOSITORY_ASSETS.logoPng;
+      }
+
+      configureLogoImage(headerLogoImg, headerBrandWordmark);
+      configureLogoImage(footerLogoImg, null);
+
+      const heroShowcaseImg = document.getElementById("heroShowcaseImg");
+      const heroShowcaseCard = document.getElementById("heroShowcaseCard");
+      if (heroShowcaseImg && REPOSITORY_ASSETS.heroShowcaseImage) {
+        heroShowcaseImg.onload = () => {
+          if (heroShowcaseCard) heroShowcaseCard.style.display = "flex";
+        };
+        heroShowcaseImg.onerror = () => {
+          if (heroShowcaseCard) heroShowcaseCard.style.display = "none";
+        };
+        heroShowcaseImg.src = REPOSITORY_ASSETS.heroShowcaseImage;
+      } else if (heroShowcaseCard) {
+        heroShowcaseCard.style.display = "none";
+      }
 
       if (REPOSITORY_ASSETS.heroBackdropImage) {
         document.documentElement.style.setProperty(
@@ -1810,8 +1833,8 @@
       const DEFAULT_POSTS = [
         {
           id: "seed-1",
-          author: "The Steam African Academy",
-          date: "2026",
+          author: "Mapitsi Moeng",
+          date: "November 2026",
           title: "How Social Media Shapes the Brain and Social Well-Being",
           body: "An introductory conversation on the overly use of social media and its effects on the mind and interaction with others.",
           mediaUrl: "https://youtu.be/V7XEMsnl_9Y?si=p-xWH0rFX5TNsdBH"
@@ -1819,7 +1842,7 @@
         {
           id: "seed-2",
           author: "Editorial Desk",
-          date: "2026",
+          date: " December 2026",
           title: "Editorial Standard: News & Cultural Stories",
           body: "Every news brief and cultural documentary published by the Academy undergoes direct human verification and primary-source confirmation prior to release.",
           mediaUrl: ""
