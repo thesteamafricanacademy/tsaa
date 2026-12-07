@@ -59,6 +59,10 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
+    body.modal-open {
+      overflow: hidden;
+    }
+
     h1, h2, h3, h4 {
       font-family: "Source Serif 4", Georgia, serif;
       letter-spacing: -0.01em;
@@ -251,7 +255,7 @@
       gap: 0.4rem;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1024px) {
       .mobile-menu-toggle {
         display: inline-flex;
       }
@@ -291,7 +295,7 @@
 
     .view {
       display: none;
-      animation: fadeIn 0.22s ease;
+      animation: fadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .view.active {
@@ -299,8 +303,19 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatModalIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .subpage-bar {
@@ -409,6 +424,12 @@
       justify-content: center;
       max-height: 230px;
       overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hero-showcase-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 32px -12px rgba(0, 0, 0, 0.5);
     }
 
     .hero-showcase-img {
@@ -434,11 +455,12 @@
       border: 1px solid transparent;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.15s ease, background 0.18s ease;
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
 
     .btn:hover {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.22);
     }
 
     .btn-primary {
@@ -546,6 +568,13 @@
       border-radius: var(--radius);
       padding: 1.4rem;
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.16);
+      border-color: rgba(79, 110, 247, 0.45);
     }
 
     .card h3 {
@@ -606,6 +635,12 @@
       border-radius: var(--radius);
       padding: 1.55rem;
       margin-bottom: 1.35rem;
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .about-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
     }
 
     .leader-card {
@@ -615,6 +650,13 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .leader-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.16);
+      border-color: rgba(79, 110, 247, 0.45);
     }
 
     .leader-photo-frame {
@@ -649,9 +691,15 @@
       justify-content: space-between;
       gap: 1rem;
       flex-wrap: wrap;
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
     }
 
-    /* Media Hub */
+    .join-banner:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    /* Media Hub & Research Filter Tabs */
     .media-tabs {
       display: flex;
       gap: 0.5rem;
@@ -670,6 +718,12 @@
       padding: 0.45rem 0.9rem;
       border-radius: 999px;
       cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .media-tab:hover {
+      border-color: var(--logo-blue);
+      transform: translateY(-1px);
     }
 
     .media-tab.active {
@@ -709,7 +763,69 @@
       margin-bottom: 1rem;
     }
 
-    /* Forms & Gated Payment Panel */
+    /* Forms & Floating Modal Overlay System (Blurred Backdrop) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(9, 13, 22, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 1.25rem;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.visible {
+      display: flex;
+    }
+
+    .floating-window {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 2px solid var(--logo-blue);
+      border-radius: 20px;
+      padding: 1.55rem;
+      box-shadow: 0 28px 65px -15px rgba(0, 0, 0, 0.55);
+      animation: floatModalIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      margin: auto;
+    }
+
+    .floating-window.reader-window {
+      max-width: 940px;
+    }
+
+    .floating-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .pdf-viewer-shell {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0f172a;
+      height: 68vh;
+      min-height: 380px;
+      margin-top: 0.85rem;
+    }
+
+    .pdf-viewer-shell iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -758,21 +874,6 @@
     .checkbox-row input {
       margin-top: 0.25rem;
       width: auto;
-    }
-
-    .gated-payment-box {
-      display: none;
-      margin-top: 1.35rem;
-      background: var(--surface);
-      border: 2px solid var(--logo-blue);
-      border-radius: var(--radius);
-      padding: 1.4rem;
-      box-shadow: var(--shadow);
-    }
-
-    .gated-payment-box.visible {
-      display: block;
-      animation: fadeIn 0.25s ease;
     }
 
     .bank-table {
@@ -902,6 +1003,13 @@
       gap: 1rem;
       flex-wrap: wrap;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -926,13 +1034,14 @@
           Menu &#9662;
         </button>
 
-        <!-- Main Navigation: Tutorials (1), Publishing (2), Media (3), Webinars (4), Vacancy (5) -->
+        <!-- Main Navigation: Tutorials (1), Publishing (2), Media (3), Webinars (4), Vacancy (5), Research (6) -->
         <nav class="nav-actions" id="mainNavMenu" aria-label="Main Navigation">
           <button type="button" class="nav-btn" data-nav="tutorials" data-nav-index="1">Tutorials</button>
-          <button type="button" class="nav-btn" data-nav="publishing" data-nav-index="2">Publishing</button>
-          <button type="button" class="nav-btn" data-nav="media" data-nav-index="3">Media</button>
-          <a href="https://thesteamwebinars.netlify.app" target="_blank" rel="noopener noreferrer" class="nav-btn webinars-highlight" data-nav-index="4">Webinars &nearr;</a>
-          <button type="button" class="nav-btn vacancy-highlight" data-nav="vacancy" data-nav-index="5">Vacancy</button>
+          <button type="button" class="nav-btn" data-nav="research" data-nav-index="2">Research</button>
+          <button type="button" class="nav-btn" data-nav="publishing" data-nav-index="3">Publishing</button>
+          <button type="button" class="nav-btn" data-nav="media" data-nav-index="4">Media</button>
+          <a href="https://thesteamwebinars.netlify.app" target="_blank" rel="noopener noreferrer" class="nav-btn webinars-highlight" data-nav-index="5">Webinars &nearr;</a>
+          <button type="button" class="nav-btn vacancy-highlight" data-nav="vacancy" data-nav-index="6">Vacancy</button
         </nav>
       </div>
     </div>
@@ -989,8 +1098,8 @@
             <p>Humanities, Science &amp; Agriculture, and Management &amp; Law with course-based Departments shaped by student demand.</p>
             <ul class="clean-list">
               <li>Monthly subscription: R100–R250 / module</li>
-              <li>60% tutor / 40% academy revenue split</li>
               <li>Mentorship</li>
+              <li>Psychological Support</li>
             </ul>
             <button type="button" class="btn btn-cobalt" data-nav="tutorials">Go to Tutorials</button>
           </article>
@@ -998,22 +1107,26 @@
           <article class="card">
             <span class="tag tag-coral">Research and Publishing</span>
             <h3>Publishing</h3>
-            <p>Eitorial sign-off, primary-source verification, and transparent author returns.</p>
+            <p>Editorial sign-off, primary-source verification, and transparent author returns.</p>
             <ul class="clean-list">
               <li>Publishing fee: R250 / paper</li>
               <li>95% of sales revenue returned to authors</li>
-              <li>Direct EFT payment</li>
+              <li>Writing Support</li>
             </ul>
-            <button type="button" class="btn btn-primary" data-nav="publishing">Publish Research</button>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" data-nav="publishing">Publish Research</button>
+              <button type="button" class="btn btn-outline" data-nav="research">Browse Papers</button>
+            </div>
           </article>
 
           <article class="card">
             <span class="tag tag-lime">Webinars &amp; Media</span>
             <h3>Webinars &amp; Media Hub</h3>
-            <p> Up to 6 webinars per semester on The Steam Webinars platform, videos, photo gallery, and African writings.</p>
+            <p>Up to 6 webinars per semester on The Steam Webinars platform, videos, photo gallery, and African writings.</p>
             <ul class="clean-list">
-              <li>Direct link to thesteamwebinars.netlify.app</li>
-              <li>News &amp; cultural stories</li>
+              <li>Monthly Webinars</li>
+              <li>Photo Gallery</li>
+              <li>News &amp; stories</li>
             </ul>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
               <a href="https://thesteamwebinars.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-lime">The Steam Webinars</a>
@@ -1057,7 +1170,7 @@
         <div>
           <span class="tag tag-cobalt">Academic Mentorship &amp; Tutorials</span>
           <h2>Faculties</h2>
-          <p>Join our interactive sessions in your faculty with a monthly subscriptions from R100–R250 per module.</p>
+          <p>Join our interactive sessions in your faculty with a monthly subscription from R100–R250 per module.</p>
         </div>
       </div>
 
@@ -1091,75 +1204,20 @@
           <button type="button" class="btn btn-outline" id="tutorialPayRevealBtn">Click to Pay</button>
         </div>
       </div>
-
-      <div class="card" id="tutorialRegistrationCard" style="display: none; margin-top: 1.25rem;">
-        <span class="tag tag-lime"> Tutorial Registration </span>
-        <h3>Registration Form</h3>
-        <p>
-          Enter your details below and <strong>submit</strong> to register. Click to pay registration fee.
-        </p>
-
-        <div style="margin-bottom: 0.9rem;">
-          <a id="tutorialsFormPolicyDownload" href="#" download class="policy-link-btn">
-            View Policy and Guidelines &darr;
-          </a>
-        </div>
-
-        <form id="tutorialRegForm">
-          <div class="form-grid">
-            <div class="field">
-              <label for="tutFullName">Full Name *</label>
-              <input type="text" id="tutFullName" required placeholder="e.g., Thabo Mokoena" />
-            </div>
-            <div class="field">
-              <label for="tutRef">Payment Reference (Surname + Initials) *</label>
-              <input type="text" id="tutRef" required placeholder="e.g., Mokoena T" />
-            </div>
-            <div class="field">
-              <label for="tutEmail">Email Address *</label>
-              <input type="email" id="tutEmail" required placeholder="student@example.com" />
-            </div>
-            <div class="field">
-              <label for="tutFaculty">Faculty *</label>
-              <select id="tutFaculty" required>
-                <option value="">Select Faculty</option>
-                <option value="Humanities">Humanities</option>
-                <option value="Science & Agriculture">Science &amp; Agriculture</option>
-                <option value="Management & Law">Management &amp; Law</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="tutModule">Module / Course Code *</label>
-              <input type="text" id="tutModule" required placeholder="e.g., ENG101 / Pragmatics" />
-            </div>
-            <div class="field">
-              <label for="tutTier">Monthly Subscription Tier *</label>
-              <select id="tutTier" required>
-                <option value="R100 / month">R100 / month</option>
-                <option value="R150 / month">R150 / month</option>
-                <option value="R200 / month">R200 / month</option>
-                <option value="R250 / month">R250 / month</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="display: flex; gap: 0.7rem; flex-wrap: wrap;">
-            <button type="submit" class="btn btn-cobalt">Submit Form</button>
-            <button type="button" class="btn btn-outline" id="tutShowPaymentBtn">Click to Pay</button>
-          </div>
-        </form>
-      </div>
     </section>
 
     <!-- VIEW 3: RESEARCH PUBLISHING -->
     <section id="view-publishing" class="view">
       <div class="section-head">
         <div>
-          <span class="tag tag-coral"> Research and Publishing </span>
+          <span class="tag tag-coral">Publishing</span>
           <h2>Submit Your Research for Publication</h2>
           <p>
             Authors retain <strong>95% of sales revenue</strong>. Please download and review the policy and guidelines before submitting.
           </p>
+        </div>
+        <div>
+          <button type="button" class="btn btn-outline" data-nav="research">View Published Papers</button>
         </div>
       </div>
 
@@ -1230,81 +1288,16 @@
       </div>
     </section>
 
-    <!-- VIEW 4: MEDIA HUB (Framed YouTube Videos, Pictures, Written Posts + Team Login via Google Sheets) -->
+    <!-- VIEW 4: MEDIA HUB (Framed YouTube Videos, Pictures, Written Posts + Floating Team Login) -->
     <section id="view-media" class="view">
       <div class="section-head">
         <div>
-          <span class="tag tag-lime"> Media </span>
+          <span class="tag tag-lime">Media</span>
           <h2>The Home of African Content</h2>
           <p>News, documentaries, and academic reflections from our team to you.</p>
         </div>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;"
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
           <button type="button" class="btn btn-outline" id="toggleTeamLoginBtn">Sign In</button>
-        </div>
-      </div>
-
-      <!-- Team Member Login & Direct Media Publishing Panel -->
-      <div class="card" id="teamPortalCard" style="display: none; margin-bottom: 1.4rem; border-color: var(--logo-blue);">
-        <div id="teamLoginFormWrap">
-          <span class="tag tag-cobalt">Team Access</span>
-          <h3>Team Member Login</h3>
-          <p>Sign in with your assigned team credentials to publish content.</p>
-          <div class="notice-error" id="loginErrorBox"></div>
-          <form id="teamLoginForm">
-            <div class="form-grid">
-              <div class="field">
-                <label for="teamUsername">Username *</label>
-                <input type="text" id="teamUsername" required autocomplete="username" />
-              </div>
-              <div class="field">
-                <label for="teamPassword">Password *</label>
-                <input type="password" id="teamPassword" required autocomplete="current-password" />
-              </div>
-            </div>
-            <button type="submit" class="btn btn-cobalt" id="teamLoginSubmitBtn">Sign In</button>
-          </form>
-        </div>
-
-        <div id="teamComposerWrap" style="display: none;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; margin-bottom:0.75rem;">
-            <div>
-              <span class="tag tag-lime">Authenticated Team Publisher</span>
-              <h3>Publish New Media Post</h3>
-            </div>
-            <button type="button" class="btn btn-outline" id="teamLogoutBtn">Log Out</button>
-          </div>
-
-          <div class="notice-error" id="composerErrorBox"></div>
-          <div class="notice-success" id="composerSuccessBox"></div>
-
-          <form id="mediaComposerForm">
-            <div class="form-grid">
-              <div class="field">
-                <label for="postType">Post Type *</label>
-                <select id="postType" required>
-                  <option value="video">YouTube Video</option>
-                  <option value="picture">Picture Post</option>
-                  <option value="written">Written Post / News</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="postTitle">Headline / Title *</label>
-                <input type="text" id="postTitle" required placeholder="Enter post title" />
-              </div>
-            </div>
-
-            <div class="field" id="postUrlField">
-              <label for="postMediaUrl" id="postUrlLabel">YouTube Video Link *</label>
-              <input type="text" id="postMediaUrl" placeholder="https://www.youtube.com/watch?v=..." />
-            </div>
-
-            <div class="field">
-              <label for="postBody">Story / Description *</label>
-              <textarea id="postBody" rows="3" required placeholder="Write the accompanying article, caption, or context..."></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary" id="publishMediaSubmitBtn">Publish to Media Page</button>
-          </form>
         </div>
       </div>
 
@@ -1344,17 +1337,184 @@
       </div>
     </section>
 
-    <!-- SHARED GATED BANKING & PROOF-OF-PAYMENT EMAIL HANDOFF PANEL -->
-    <section class="gated-payment-box" id="gatedPaymentBox" aria-live="polite">
-      <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+    <!-- VIEW 6: PUBLISHED RESEARCH PAPERS & ARTICLES (In-Page PDF Reader + Download) -->
+    <section id="view-research" class="view">
+      <div class="section-head">
+        <div>
+          <span class="tag tag-cobalt">Academy Repository</span>
+          <h2>Research Papers &amp; Articles</h2>
+          <p>Read peer-reviewed African scholarship directly on this page or download PDF copies.</p>
+        </div>
+        <div>
+          <button type="button" class="btn btn-primary" data-nav="publishing">Submit a Paper</button>
+        </div>
+      </div>
+
+      <div class="media-tabs" id="researchFilterTabs">
+        <button type="button" class="media-tab active" data-research-filter="all">All Faculties</button>
+        <button type="button" class="media-tab" data-research-filter="Humanities">Humanities</button>
+        <button type="button" class="media-tab" data-research-filter="Science & Agriculture">Science &amp; Agriculture</button>
+        <button type="button" class="media-tab" data-research-filter="Management & Law">Management &amp; Law</button>
+      </div>
+
+      <div class="grid-2" id="researchPapersGrid"></div>
+    </section>
+  </main>
+
+  <!-- FLOATING MODAL 1: TUTORIAL REGISTRATION FORM -->
+  <div class="modal-overlay" id="tutorialModalOverlay" role="dialog" aria-modal="true" aria-labelledby="tutorialModalTitle">
+    <div class="floating-window">
+      <div class="floating-header">
+        <div>
+          <span class="tag tag-lime">Tutorial Registration</span>
+          <h3 id="tutorialModalTitle">Registration Form</h3>
+          <p style="color: var(--muted); font-size: 0.94rem;">
+            Enter your details below and <strong>submit</strong> to register. Click to pay registration fee.
+          </p>
+        </div>
+        <button type="button" class="btn btn-outline" data-close-modal="tutorialModalOverlay">Close &times;</button>
+      </div>
+
+      <div style="margin-bottom: 0.9rem;">
+        <a id="tutorialsFormPolicyDownload" href="#" download class="policy-link-btn">
+          View Policy and Guidelines &darr;
+        </a>
+      </div>
+
+      <form id="tutorialRegForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="tutFullName">Full Name *</label>
+            <input type="text" id="tutFullName" required placeholder="e.g., Thabo Mokoena" />
+          </div>
+          <div class="field">
+            <label for="tutRef">Payment Reference (Surname + Initials) *</label>
+            <input type="text" id="tutRef" required placeholder="e.g., Mokoena T" />
+          </div>
+          <div class="field">
+            <label for="tutEmail">Email Address *</label>
+            <input type="email" id="tutEmail" required placeholder="student@example.com" />
+          </div>
+          <div class="field">
+            <label for="tutFaculty">Faculty *</label>
+            <select id="tutFaculty" required>
+              <option value="">Select Faculty</option>
+              <option value="Humanities">Humanities</option>
+              <option value="Science & Agriculture">Science &amp; Agriculture</option>
+              <option value="Management & Law">Management &amp; Law</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tutModule">Module / Course Code *</label>
+            <input type="text" id="tutModule" required placeholder="e.g., ENG101 / Pragmatics" />
+          </div>
+          <div class="field">
+            <label for="tutTier">Monthly Subscription Tier *</label>
+            <select id="tutTier" required>
+              <option value="R100 / month">R100 / month</option>
+              <option value="R150 / month">R150 / month</option>
+              <option value="R200 / month">R200 / month</option>
+              <option value="R250 / month">R250 / month</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.7rem; flex-wrap: wrap;">
+          <button type="submit" class="btn btn-cobalt">Submit Form</button>
+          <button type="button" class="btn btn-outline" id="tutShowPaymentBtn">Click to Pay</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FLOATING MODAL 2: TEAM MEMBER SIGN IN & MEDIA PUBLISHER -->
+  <div class="modal-overlay" id="teamModalOverlay" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
+    <div class="floating-window">
+      <div id="teamLoginFormWrap">
+        <div class="floating-header">
+          <div>
+            <span class="tag tag-cobalt">Team Access</span>
+            <h3 id="teamModalTitle">Team Member Login</h3>
+            <p style="color: var(--muted); font-size: 0.94rem;">Sign in with your assigned team credentials to publish content.</p>
+          </div>
+          <button type="button" class="btn btn-outline" data-close-modal="teamModalOverlay">Close &times;</button>
+        </div>
+
+        <div class="notice-error" id="loginErrorBox"></div>
+        <form id="teamLoginForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="teamUsername">Username *</label>
+              <input type="text" id="teamUsername" required autocomplete="username" />
+            </div>
+            <div class="field">
+              <label for="teamPassword">Password *</label>
+              <input type="password" id="teamPassword" required autocomplete="current-password" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-cobalt" id="teamLoginSubmitBtn">Sign In</button>
+        </form>
+      </div>
+
+      <div id="teamComposerWrap" style="display: none;">
+        <div class="floating-header">
+          <div>
+            <span class="tag tag-lime">Authenticated Team Publisher</span>
+            <h3>Publish New Media Post</h3>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" id="teamLogoutBtn">Log Out</button>
+            <button type="button" class="btn btn-outline" data-close-modal="teamModalOverlay">Close &times;</button>
+          </div>
+        </div>
+
+        <div class="notice-error" id="composerErrorBox"></div>
+        <div class="notice-success" id="composerSuccessBox"></div>
+
+        <form id="mediaComposerForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="postType">Post Type *</label>
+              <select id="postType" required>
+                <option value="video">YouTube Video</option>
+                <option value="picture">Picture Post</option>
+                <option value="written">Written Post / News</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="postTitle">Headline / Title *</label>
+              <input type="text" id="postTitle" required placeholder="Enter post title" />
+            </div>
+          </div>
+
+          <div class="field" id="postUrlField">
+            <label for="postMediaUrl" id="postUrlLabel">YouTube Video Link *</label>
+            <input type="text" id="postMediaUrl" placeholder="https://www.youtube.com/watch?v=..." />
+          </div>
+
+          <div class="field">
+            <label for="postBody">Story / Description *</label>
+            <textarea id="postBody" rows="3" required placeholder="Write the accompanying article, caption, or context..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="publishMediaSubmitBtn">Publish to Media Page</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING MODAL 3: SHARED GATED BANKING & PROOF-OF-PAYMENT EMAIL HANDOFF -->
+  <div class="modal-overlay" id="paymentModalOverlay" role="dialog" aria-modal="true" aria-labelledby="paymentContextTitle">
+    <div class="floating-window">
+      <div class="floating-header">
         <div>
           <span class="tag tag-cobalt">Direct EFT Payment Details</span>
           <h3 id="paymentContextTitle">Direct Bank Transfer Instructions</h3>
         </div>
-        <button type="button" class="btn btn-outline" id="closePaymentBoxBtn">Hide Details</button>
+        <button type="button" class="btn btn-outline" id="closePaymentBoxBtn">Close &times;</button>
       </div>
 
-      <div style="margin-top: 0.45rem;">
+      <div style="margin-top: 0.25rem;">
         <a id="paymentPolicyDownload" href="#" download class="policy-link-btn">
           View Policy and Guidelines &darr;
         </a>
@@ -1405,10 +1565,31 @@
         <p id="handoffSummaryText" style="font-size: 0.92rem; margin-bottom: 0.65rem;"></p>
         <a id="mailtoDirectLink" href="mailto:thesteam.aa@gmail.com" class="btn btn-cobalt">
           Open Email App Now
-        </a
+        </a>
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
+
+  <!-- FLOATING MODAL 4: IN-PAGE RESEARCH PDF READER -->
+  <div class="modal-overlay" id="pdfReaderModalOverlay" role="dialog" aria-modal="true" aria-labelledby="pdfReaderTitle">
+    <div class="floating-window reader-window">
+      <div class="floating-header">
+        <div>
+          <span class="tag tag-cobalt" id="pdfReaderFacultyTag">Research Paper</span>
+          <h3 id="pdfReaderTitle">Article Title</h3>
+          <p id="pdfReaderMeta" style="color: var(--muted); font-size: 0.9rem;"></p>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a id="pdfReaderDownloadBtn" href="#" download class="btn btn-lime">Download PDF &darr;</a>
+          <button type="button" class="btn btn-outline" data-close-modal="pdfReaderModalOverlay">Close &times;</button>
+        </div>
+      </div>
+
+      <div class="pdf-viewer-shell">
+        <iframe id="pdfReaderIframe" title="Research Paper PDF Viewer"></iframe>
+      </div>
+    </div>
+  </div>
 
   <footer>
     <div class="footer-inner">
@@ -1442,16 +1623,11 @@
             Update these relative paths to match files uploaded in your repo.
          ===================================================================== */
       const REPOSITORY_ASSETS = {
-        // Upload your logo PNG into your repository and set its path here:
         logoPng: "logo.png",
-
-        // Upload an introductory hero backdrop picture into your repository (fades to bottom):
         heroBackdropImage: "hero.jpg",
-
-        // Upload a separate image for the hero card (resized to fit the hero cleanly):
         heroShowcaseImage: "hero.jpg",
 
-        // Policy & Guideline PDFs in your repository:
+        //Policies and Guidelines
         policies: {
           tutorials: "docs/tutorials-policy-guidelines.pdf",
           publishing: "docs/publishing-policy-guidelines.pdf",
@@ -1459,7 +1635,19 @@
           mainPrivacyPolicy: "docs/main-privacy-policy.pdf"
         },
 
-        // Team Leaders (upload full-frame photos to your repository):
+        // Published Research Papers & Articles (upload PDFs into your repository e.g. papers/...)
+        researchPapers: [
+          {
+            title: "Human-Above-AI Scholarship in African Higher Education",
+            authors: "The Steam African Academy Editorial Collective",
+            faculty: "Humanities",
+            date: "2026",
+            abstract: "Examines ethical authorship, primary-source verification, and critical reasoning in contemporary African universities.",
+            pdfPath: "papers/human-above-ai-scholarship.pdf"
+          }
+        ],
+
+        //Team Leadership
         teamLeaders: [
           {
             name: "Survice Mokwena",
@@ -1483,7 +1671,7 @@
       };
 
       /* =====================================================================
-         2. GOOGLE FORMS, GOOGLE SHEETS & APPS SCRIPT CONFIGURATION
+         2. GOOGLE FORMS, GOOGLE SHEETS & EXISTING APPS SCRIPT CONFIGURATION
             - Spreadsheet ID: 1sXUz955Gva7at029dC-R-ADUywmdYeYUozdfdq0qINA
             - Tab 1 ("login details"): Column A = username | Column B = Password
             - Tab 2 ("media posts"): Columns A-E = author, date, title, body, mediaurl/name
@@ -1505,7 +1693,62 @@
       const PUBLISHING_FEE_ZAR = 250;
 
       /* =====================================================================
-         3. APPLY REPOSITORY IMAGES & POLICY LINKS
+         3. UTILITY: HTML ESCAPING & FLOATING MODAL CONTROLLER
+         ===================================================================== */
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (!modal) return;
+        modal.classList.add("visible");
+        document.body.classList.add("modal-open");
+      }
+
+      function closeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (!modal) return;
+        modal.classList.remove("visible");
+        if (modalId === "pdfReaderModalOverlay") {
+          const iframe = document.getElementById("pdfReaderIframe");
+          if (iframe) iframe.src = "about:blank";
+        }
+        const anyOpen = document.querySelector(".modal-overlay.visible");
+        if (!anyOpen) {
+          document.body.classList.remove("modal-open");
+        }
+      }
+
+      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          closeModal(btn.getAttribute("data-close-modal"));
+        });
+      });
+
+      document.querySelectorAll(".modal-overlay").forEach((overlay) => {
+        overlay.addEventListener("click", (e) => {
+          if (e.target === overlay) {
+            closeModal(overlay.id);
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          document.querySelectorAll(".modal-overlay.visible").forEach((overlay) => {
+            closeModal(overlay.id);
+          });
+        }
+      });
+
+      /* =====================================================================
+         4. APPLY REPOSITORY IMAGES & POLICY LINKS
          ===================================================================== */
       const headerLogoImg = document.getElementById("headerLogoImg");
       const headerBrandWordmark = document.getElementById("headerBrandWordmark");
@@ -1569,19 +1812,19 @@
         card.className = "leader-card";
         card.innerHTML = `
           <div class="leader-photo-frame">
-            <img src="${leader.photo}" alt="${leader.name}" onerror="this.style.display='none'" />
+            <img src="${escapeHtml(leader.photo)}" alt="${escapeHtml(leader.name)}" onerror="this.style.display='none'" />
           </div>
           <div class="leader-body">
-            <span class="tag tag-cobalt">${leader.role}</span>
-            <h3>${leader.name}</h3>
-            <p style="margin-bottom:0;">${leader.bio}</p>
+            <span class="tag tag-cobalt">${escapeHtml(leader.role)}</span>
+            <h3>${escapeHtml(leader.name)}</h3>
+            <p style="margin-bottom:0;">${escapeHtml(leader.bio)}</p>
           </div>
         `;
         teamLeadersGrid.appendChild(card);
       });
 
       /* =====================================================================
-         4. LIGHT / DARK MODE PERSISTENCE (Sun & Moon Icon Next to Logo)
+         5. LIGHT / DARK MODE PERSISTENCE (Sun & Moon Icon Next to Logo)
          ===================================================================== */
       const themeToggleBtn = document.getElementById("themeToggleBtn");
       const SUN_ICON = "&#9728;";
@@ -1610,7 +1853,7 @@
       });
 
       /* =====================================================================
-         5. NAVIGATION & MOBILE DROPDOWN MENU
+         6. NAVIGATION & MOBILE DROPDOWN MENU
          ===================================================================== */
       const mobileMenuBtn = document.getElementById("mobileMenuBtn");
       const mainNavMenu = document.getElementById("mainNavMenu");
@@ -1626,7 +1869,8 @@
         tutorials: document.getElementById("view-tutorials"),
         publishing: document.getElementById("view-publishing"),
         media: document.getElementById("view-media"),
-        vacancy: document.getElementById("view-vacancy")
+        vacancy: document.getElementById("view-vacancy"),
+        research: document.getElementById("view-research")
       };
 
       const pageLabels = {
@@ -1634,7 +1878,8 @@
         tutorials: "Tutorials & Registration",
         publishing: "Research Publishing",
         media: "Media Hub",
-        vacancy: "Vacancy"
+        vacancy: "Vacancy",
+        research: "Research Papers & Articles"
       };
 
       const navButtons = Array.from(document.querySelectorAll(".nav-btn[data-nav]"));
@@ -1663,6 +1908,8 @@
 
         if (viewName === "media") {
           loadSharedMediaPosts();
+        } else if (viewName === "research") {
+          renderResearchPapers();
         }
 
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1679,9 +1926,8 @@
       });
 
       /* =====================================================================
-         6. TUTORIALS, PUBLISHING & GATED EFT PAYMENT FLOW
+         7. TUTORIALS, PUBLISHING & FLOATING GATED EFT PAYMENT FLOW
          ===================================================================== */
-      const gatedPaymentBox = document.getElementById("gatedPaymentBox");
       const paymentContextTitle = document.getElementById("paymentContextTitle");
       const liveRefPreview = document.getElementById("liveRefPreview");
       const emailHandoffPanel = document.getElementById("emailHandoffPanel");
@@ -1709,17 +1955,14 @@
         paymentContextTitle.textContent = `Direct EFT — ${currentPaymentState.context}`;
         liveRefPreview.textContent = currentPaymentState.reference;
         emailHandoffPanel.classList.remove("visible");
-        gatedPaymentBox.classList.add("visible");
-        gatedPaymentBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        openModal("paymentModalOverlay");
       }
 
       const joinTutorialBtn = document.getElementById("joinTutorialBtn");
-      const tutorialRegistrationCard = document.getElementById("tutorialRegistrationCard");
       const tutorialRegForm = document.getElementById("tutorialRegForm");
 
       joinTutorialBtn.addEventListener("click", () => {
-        tutorialRegistrationCard.style.display = "block";
-        tutorialRegistrationCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        openModal("tutorialModalOverlay");
       });
 
       tutorialRegForm.addEventListener("submit", (e) => {
@@ -1738,6 +1981,7 @@
           popName: ""
         };
 
+        closeModal("tutorialModalOverlay");
         window.open(GOOGLE_FORM_URLS.tutorials, "_blank", "noopener,noreferrer");
       });
 
@@ -1753,6 +1997,7 @@
       document.getElementById("tutShowPaymentBtn").addEventListener("click", () => {
         const refInput = document.getElementById("tutRef")?.value;
         const tier = document.getElementById("tutTier")?.value || "R100–R250 / month";
+        closeModal("tutorialModalOverlay");
         openGatedPayment(
           `Tutorial Subscription (${tier})`,
           refInput,
@@ -1761,7 +2006,7 @@
       });
 
       document.getElementById("closePaymentBoxBtn").addEventListener("click", () => {
-        gatedPaymentBox.classList.remove("visible");
+        closeModal("paymentModalOverlay");
       });
 
       const publishingForm = document.getElementById("publishingForm");
@@ -1841,17 +2086,16 @@
       });
 
       /* =====================================================================
-         7. MEDIA HUB (Shared Posts via GET/POST to Google Apps Script /exec,
-            Automatic Type Inference, Local Fallback & Sheets Login Check)
+         8. MEDIA HUB & EXISTING WEB APP SCRIPT SIGN-IN ("login details" & "media posts")
          ===================================================================== */
       const STORAGE_POSTS_KEY = "tsaa_media_posts_v1";
       const DEFAULT_POSTS = [
         {
           id: "seed-1",
           author: "Moeng MR",
-          date: " NOVEMBER 2026",
+          date: "NOVEMBER 2026",
           title: "How Social Media Shapes the Brain and Social Well-Being",
-          body: "An introductory conversation on the overly use of social media and its effects on the mind and interaction with others.",
+          body: "An introductory conversation on the overuse of social media and its effects on the mind and interaction with others.",
           mediaUrl: "https://youtu.be/V7XEMsnl_9Y?si=p-xWH0rFX5TNsdBH"
         },
         {
@@ -1989,7 +2233,7 @@
             if (embedUrl) {
               mediaHtml = `
                 <div class="video-frame-shell">
-                  <iframe src="${embedUrl}" title="${post.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                  <iframe src="${escapeHtml(embedUrl)}" title="${escapeHtml(post.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </div>
               `;
             }
@@ -1997,17 +2241,19 @@
             tagClass = "tag-coral";
             tagLabel = "Photography";
             if (post.mediaUrl) {
-              mediaHtml = `<img class="media-picture" src="${post.mediaUrl}" alt="${post.title}" onerror="this.style.display='none'" />`;
+              mediaHtml = `<img class="media-picture" src="${escapeHtml(post.mediaUrl)}" alt="${escapeHtml(post.title)}" onerror="this.style.display='none'" />`;
             }
           }
 
-          const metaLine = post.date ? `By ${post.author} &bull; ${post.date}` : `By ${post.author}`;
+          const safeAuthor = escapeHtml(post.author);
+          const safeDate = escapeHtml(post.date);
+          const metaLine = safeDate ? `By ${safeAuthor} &bull; ${safeDate}` : `By ${safeAuthor}`;
 
           article.innerHTML = `
             <span class="tag ${tagClass}">${tagLabel}</span>
             ${mediaHtml}
-            <h3>${post.title}</h3>
-            <p>${post.body}</p>
+            <h3>${escapeHtml(post.title)}</h3>
+            <p>${escapeHtml(post.body)}</p>
             <div style="font-size:0.82rem; color:var(--muted);">${metaLine}</div>
           `;
           mediaFeedGrid.appendChild(article);
@@ -2015,7 +2261,7 @@
       }
 
       async function loadSharedMediaPosts() {
-        mediaStatusBanner.textContent = "Syncing shared posts from media posts sheet...";
+        mediaStatusBanner.textContent = "Syncing shared posts...";
         const fallbackPosts = loadCachedPosts();
 
         if (!MEDIA_WEB_APP_URL) {
@@ -2043,36 +2289,31 @@
             mediaStatusBanner.textContent = `Showing ${activePosts.length} shared post(s).`;
           } else {
             activePosts = fallbackPosts;
-            mediaStatusBanner.textContent = "Showing available posts.";
+            mediaStatusBanner.textContent = "Showing available posts";
           }
         } catch (_) {
           activePosts = fallbackPosts;
-          mediaStatusBanner.textContent = "Showing available posts.";
+          mediaStatusBanner.textContent = "Showing available posts";
         }
 
         renderMediaFeed();
       }
 
-      document.querySelectorAll(".media-tab").forEach((tab) => {
+      document.querySelectorAll(".media-tab[data-media-filter]").forEach((tab) => {
         tab.addEventListener("click", () => {
-          document.querySelectorAll(".media-tab").forEach((t) => t.classList.remove("active"));
+          document.querySelectorAll(".media-tab[data-media-filter]").forEach((t) => t.classList.remove("active"));
           tab.classList.add("active");
           activeMediaFilter = tab.getAttribute("data-media-filter") || "all";
           renderMediaFeed();
         });
       });
 
-      document.getElementById("refreshMediaBtn").addEventListener("click", () => {
-        loadSharedMediaPosts();
-      });
-
       activePosts = loadCachedPosts();
       renderMediaFeed();
       loadSharedMediaPosts();
 
-      // Team Login via Google Sheets ("login details" tab: Col A = username, Col B = Password)
+      // Team Login via existing Web App Script + Google Sheets ("login details": Col A = username, Col B = Password)
       const toggleTeamLoginBtn = document.getElementById("toggleTeamLoginBtn");
-      const teamPortalCard = document.getElementById("teamPortalCard");
       const teamLoginForm = document.getElementById("teamLoginForm");
       const teamLoginFormWrap = document.getElementById("teamLoginFormWrap");
       const teamComposerWrap = document.getElementById("teamComposerWrap");
@@ -2083,19 +2324,115 @@
       let authenticatedUser = null;
 
       toggleTeamLoginBtn.addEventListener("click", () => {
-        const isVisible = teamPortalCard.style.display === "block";
-        teamPortalCard.style.display = isVisible ? "none" : "block";
+        loginErrorBox.classList.remove("visible");
+        openModal("teamModalOverlay");
       });
+
+      function parseCsvLine(line) {
+        const result = [];
+        let current = "";
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') {
+              current += '"';
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === "," && !inQuotes) {
+            result.push(current.trim());
+            current = "";
+          } else {
+            current += ch;
+          }
+        }
+        result.push(current.trim());
+        return result;
+      }
 
       function parseCsvRows(csvText) {
         return csvText
           .split(/\r?\n/)
-          .map((line) =>
-            line
-              .split(",")
-              .map((cell) => cell.replace(/^"|"$/g, "").trim())
-          )
+          .map(parseCsvLine)
           .filter((row) => row.length >= 2 && row[0]);
+      }
+
+      function verifyRowMatch(rows, username, password) {
+        return rows.some((row, idx) => {
+          const colA = String(row[0] || "").trim();
+          const colB = String(row[1] || "").trim();
+          if (idx === 0 && colA.toLowerCase() === "username") return false;
+          return colA.toLowerCase() === username.toLowerCase() && colB === password;
+        });
+      }
+
+      async function authenticateTeamMember(username, password) {
+        // 1. Try existing Apps Script Web App first (supports login check via POST or GET query)
+        if (MEDIA_WEB_APP_URL) {
+          try {
+            const postRes = await fetch(MEDIA_WEB_APP_URL, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                action: "login",
+                sheetName: "login details",
+                username,
+                password
+              })
+            });
+            if (postRes.ok) {
+              const data = await postRes.json();
+              if (data && (data.authenticated === true || data.success === true || data.ok === true || data.valid === true)) {
+                return true;
+              }
+              if (data && (data.authenticated === false || data.valid === false) && !Array.isArray(data)) {
+                return false;
+              }
+              if (Array.isArray(data)) {
+                const rows = data.map((item) =>
+                  Array.isArray(item)
+                    ? item
+                    : [item.username || item.Username || "", item.password || item.Password || ""]
+                );
+                if (verifyRowMatch(rows, username, password)) return true;
+              }
+            }
+          } catch (_) {}
+
+          try {
+            const loginQueryUrl = `${MEDIA_WEB_APP_URL}?action=login&sheet=login%20details&username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`;
+            const getRes = await fetch(loginQueryUrl, { cache: "no-store" });
+            if (getRes.ok) {
+              const data = await getRes.json();
+              if (data && (data.authenticated === true || data.success === true || data.ok === true || data.valid === true)) {
+                return true;
+              }
+              const list = Array.isArray(data) ? data : Array.isArray(data.logins) ? data.logins : null;
+              if (list) {
+                const rows = list.map((item) =>
+                  Array.isArray(item)
+                    ? item
+                    : [item.username || item.Username || "", item.password || item.Password || ""]
+                );
+                if (verifyRowMatch(rows, username, password)) return true;
+              }
+            }
+          } catch (_) {}
+        }
+
+        // 2. Fallback to Google Sheets CSV ("login details" tab)
+        const csvResponse = await fetch(GOOGLE_SHEETS_LOGIN_CSV_URL, { cache: "no-store" });
+        if (!csvResponse.ok) {
+          throw new Error("Could not verify login details.");
+        }
+        const csvText = await csvResponse.text();
+        if (csvText.trim().startsWith("<!DOCTYPE html") || csvText.includes("ServiceLogin")) {
+          throw new Error("Unable to read details.");
+        }
+        const rows = parseCsvRows(csvText);
+        return verifyRowMatch(rows, username, password);
       }
 
       teamLoginForm.addEventListener("submit", async (e) => {
@@ -2109,26 +2446,13 @@
         submitBtn.textContent = "Verifying...";
 
         try {
-          const response = await fetch(GOOGLE_SHEETS_LOGIN_CSV_URL, { cache: "no-store" });
-          if (!response.ok) {
-            throw new Error("Could not verify login.");
-          }
-          const csvText = await response.text();
-          const rows = parseCsvRows(csvText);
-
-          // Match Column A (username) and Column B (Password)
-          const matched = rows.some(
-            (row, idx) =>
-              !(idx === 0 && row[0].toLowerCase() === "username") &&
-              row[0] === username &&
-              row[1] === password
-          );
-
-          if (!matched) {
+          const isValid = await authenticateTeamMember(username, password);
+          if (!isValid) {
             throw new Error("Invalid username or password.");
           }
 
           authenticatedUser = username;
+          toggleTeamLoginBtn.textContent = `Signed in: ${username}`;
           teamLoginFormWrap.style.display = "none";
           teamComposerWrap.style.display = "block";
           teamLoginForm.reset();
@@ -2146,6 +2470,7 @@
 
       document.getElementById("teamLogoutBtn").addEventListener("click", () => {
         authenticatedUser = null;
+        toggleTeamLoginBtn.textContent = "Sign In";
         composerErrorBox.classList.remove("visible");
         composerSuccessBox.classList.remove("visible");
         teamComposerWrap.style.display = "none";
@@ -2237,7 +2562,6 @@
           composerSuccessBox.textContent = "Post published successfully.";
           composerSuccessBox.classList.add("visible");
         } catch (err) {
-          // Keep post visible locally/default if remote request encounters an issue
           activePosts.unshift(newPost);
           saveCachedPosts(activePosts);
           renderMediaFeed();
@@ -2251,6 +2575,79 @@
         }
       });
 
+      /* =====================================================================
+         9. RESEARCH PAPERS SUBPAGE & IN-PAGE PDF READER
+         ===================================================================== */
+      const researchPapersGrid = document.getElementById("researchPapersGrid");
+      let activeResearchFilter = "all";
+
+      function openPdfReader(paper) {
+        document.getElementById("pdfReaderFacultyTag").textContent = paper.faculty || "Research Paper";
+        document.getElementById("pdfReaderTitle").textContent = paper.title || "Research Paper";
+        document.getElementById("pdfReaderMeta").textContent = paper.date
+          ? `By ${paper.authors} • ${paper.date}`
+          : `By ${paper.authors}`;
+        const downloadBtn = document.getElementById("pdfReaderDownloadBtn");
+        downloadBtn.href = paper.pdfPath;
+        document.getElementById("pdfReaderIframe").src = paper.pdfPath;
+        openModal("pdfReaderModalOverlay");
+      }
+
+      function renderResearchPapers() {
+        if (!researchPapersGrid) return;
+        const papers = REPOSITORY_ASSETS.researchPapers || [];
+        const filtered = papers.filter((p) =>
+          activeResearchFilter === "all" ? true : p.faculty === activeResearchFilter
+        );
+
+        researchPapersGrid.innerHTML = "";
+
+        if (filtered.length === 0) {
+          researchPapersGrid.innerHTML = `
+            <div class="card">
+              <h3>No papers listed in this faculty yet</h3>
+              <p style="margin-bottom:0;">Switch faculty filters or check back soon for newly published research.</p>
+            </div>
+          `;
+          return;
+        }
+
+        filtered.forEach((paper) => {
+          const card = document.createElement("article");
+          card.className = "card";
+          const metaLine = paper.date
+            ? `By ${escapeHtml(paper.authors)} &bull; ${escapeHtml(paper.date)}`
+            : `By ${escapeHtml(paper.authors)}`;
+
+          card.innerHTML = `
+            <span class="tag tag-cobalt">${escapeHtml(paper.faculty)}</span>
+            <h3>${escapeHtml(paper.title)}</h3>
+            <p>${escapeHtml(paper.abstract)}</p>
+            <div style="font-size:0.84rem; color:var(--muted); margin-bottom:1rem;">${metaLine}</div>
+            <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-cobalt read-paper-btn">Read Paper</button>
+              <a href="${escapeHtml(paper.pdfPath)}" download class="btn btn-outline">Download PDF</a>
+            </div>
+          `;
+
+          card.querySelector(".read-paper-btn").addEventListener("click", () => {
+            openPdfReader(paper);
+          });
+
+          researchPapersGrid.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll(".media-tab[data-research-filter]").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".media-tab[data-research-filter]").forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          activeResearchFilter = tab.getAttribute("data-research-filter") || "all";
+          renderResearchPapers();
+        });
+      });
+
+      renderResearchPapers();
       document.getElementById("yearSpan").textContent = String(new Date().getFullYear());
     })();
   </script>
