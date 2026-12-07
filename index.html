@@ -81,7 +81,7 @@
     .nav-wrap {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 0.5rem 1rem;
+      padding: 0.45rem 1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -106,9 +106,9 @@
     }
 
     .brand-logo-img {
-      height: clamp(42px, 5.5vw, 56px);
+      height: clamp(56px, 7vw, 76px);
       width: auto;
-      max-width: clamp(140px, 32vw, 220px);
+      max-width: clamp(180px, 40vw, 280px);
       object-fit: contain;
       display: none;
       flex-shrink: 0;
@@ -343,6 +343,31 @@
 
     .breadcrumb strong {
       color: var(--ink);
+    }
+
+    /* Homepage Logo Banner Above Hero */
+    .hero-banner-logo-wrap {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding: 0.75rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 6px 20px -10px rgba(15, 23, 42, 0.12);
+    }
+
+    .hero-banner-logo-wrap.loaded {
+      display: flex;
+    }
+
+    .hero-banner-logo-img {
+      max-height: clamp(95px, 15vw, 165px);
+      width: auto;
+      max-width: min(100%, 520px);
+      object-fit: contain;
+      display: block;
     }
 
     /* Hero with Replaceable Repository Background Image Fading to Bottom */
@@ -1057,6 +1082,11 @@
 
     <!-- VIEW 1: HOME / OVERVIEW -->
     <section id="view-home" class="view active">
+      <!-- Dedicated Logo Display Above Homepage Hero -->
+      <div class="hero-banner-logo-wrap" id="heroBannerLogoWrap">
+        <img id="heroBannerLogoImg" class="hero-banner-logo-img" alt="The Steam African Academy" />
+      </div>
+
       <div class="hero">
         <div class="hero-bg-layer" aria-hidden="true"></div>
         <div class="hero-fade-overlay" aria-hidden="true"></div>
@@ -1754,11 +1784,16 @@
       const headerLogoImg = document.getElementById("headerLogoImg");
       const headerBrandWordmark = document.getElementById("headerBrandWordmark");
       const footerLogoImg = document.getElementById("footerLogoImg");
+      const heroBannerLogoWrap = document.getElementById("heroBannerLogoWrap");
+      const heroBannerLogoImg = document.getElementById("heroBannerLogoImg");
 
-      function configureLogoImage(imgEl, wordmarkEl) {
+      function configureLogoImage(imgEl, wordmarkEl, wrapperEl) {
         if (!imgEl || !REPOSITORY_ASSETS.logoPng) return;
         imgEl.onload = () => {
           imgEl.classList.add("loaded");
+          if (wrapperEl) {
+            wrapperEl.classList.add("loaded");
+          }
           if (wordmarkEl) {
             wordmarkEl.classList.add("hidden-by-logo");
           }
@@ -1766,6 +1801,9 @@
         imgEl.onerror = () => {
           imgEl.classList.remove("loaded");
           imgEl.style.display = "none";
+          if (wrapperEl) {
+            wrapperEl.classList.remove("loaded");
+          }
           if (wordmarkEl) {
             wordmarkEl.classList.remove("hidden-by-logo");
           }
@@ -1773,8 +1811,9 @@
         imgEl.src = REPOSITORY_ASSETS.logoPng;
       }
 
-      configureLogoImage(headerLogoImg, headerBrandWordmark);
-      configureLogoImage(footerLogoImg, null);
+      configureLogoImage(headerLogoImg, headerBrandWordmark, null);
+      configureLogoImage(footerLogoImg, null, null);
+      configureLogoImage(heroBannerLogoImg, null, heroBannerLogoWrap);
 
       const heroShowcaseImg = document.getElementById("heroShowcaseImg");
       const heroShowcaseCard = document.getElementById("heroShowcaseCard");
