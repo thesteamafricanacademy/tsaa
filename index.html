@@ -1093,10 +1093,10 @@
       </div>
 
       <div class="card" id="tutorialRegistrationCard" style="display: none; margin-top: 1.25rem;">
-        <span class="tag tag-lime">Tutorial Registration</span>
-        <h3>Tutorial Registration</h3>
+        <span class="tag tag-lime"> Tutorial Registration </span>
+        <h3>Registration Form</h3>
         <p>
-          Enter your details below to proceed to our<strong>Registration Form</strong>, or view banking details when ready to pay.
+          Enter your details below and <strong>submit</strong> to register. Click to pay registration fee.
         </p>
 
         <div style="margin-bottom: 0.9rem;">
@@ -1155,10 +1155,10 @@
     <section id="view-publishing" class="view">
       <div class="section-head">
         <div>
-          <span class="tag tag-coral">Africa-Centred Research and Publishing</span>
+          <span class="tag tag-coral"> Research and Publishing </span>
           <h2>Submit Your Research for Publication</h2>
           <p>
-            Publishing fee: <strong>R250 per paper</strong> (covering editorial review, formatting, and publication). Authors retain <strong>95% of sales revenue</strong>. Please download and review the policy and guidelines before submitting.
+            Authors retain <strong>95% of sales revenue</strong>. Please download and review the policy and guidelines before submitting.
           </p>
         </div>
       </div>
@@ -1235,8 +1235,8 @@
       <div class="section-head">
         <div>
           <span class="tag tag-lime"> Media </span>
-          <h2>Videos, Photo Gallery &amp; Writings</h2>
-          <p>News, cultural documentaries, and academic reflections from our team to you.</p>
+          <h2>The Home of African Content</h2>
+          <p>News, documentaries, and academic reflections from our team to you.</p>
         </div>
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;"
           <button type="button" class="btn btn-outline" id="toggleTeamLoginBtn">Sign In</button>
@@ -1325,19 +1325,19 @@
       <div class="section-head">
         <div>
           <span class="tag tag-coral">Opportunities</span>
-          <h2>Vacancies at The Steam African Academy</h2>
-          <p>Join our team.</p>
+          <h2>Join our Team Today</h2>
+          <p>Vacancies at The Steam African Academy.</p>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="card">
-          <h3>Graduate &amp; Postgraduate Tutors</h3>
+          <h3>Tutors</h3>
           <p>Lead small-group tutorials in one of our faculties: Humanities, Science &amp; Agriculture, or Management &amp; Law.</p>
           <a id="vacancyTutorFormLink" href="https://docs.google.com/forms" target="_blank" rel="noopener noreferrer" class="btn btn-cobalt">Apply</a>
         </div>
         <div class="card">
-          <h3>Media Team Member</h3>
+          <h3>Media Team Members</h3>
           <p>Contribute news, cultural video stories, peer review, or campus/community outreach.</p>
           <a id="vacancyGeneralFormLink" href="https://docs.google.com/forms" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Apply</a>
         </div>
@@ -2043,11 +2043,11 @@
             mediaStatusBanner.textContent = `Showing ${activePosts.length} shared post(s).`;
           } else {
             activePosts = fallbackPosts;
-            mediaStatusBanner.textContent = "No sheet rows yet — showing default posts.";
+            mediaStatusBanner.textContent = "Showing available posts.";
           }
         } catch (_) {
           activePosts = fallbackPosts;
-          mediaStatusBanner.textContent = "Offline or unreachable feed — showing local/default posts.";
+          mediaStatusBanner.textContent = "Showing available posts.";
         }
 
         renderMediaFeed();
@@ -2111,7 +2111,7 @@
         try {
           const response = await fetch(GOOGLE_SHEETS_LOGIN_CSV_URL, { cache: "no-store" });
           if (!response.ok) {
-            throw new Error("Could not reach the Google Sheets login verification tab.");
+            throw new Error("Could not verify login.");
           }
           const csvText = await response.text();
           const rows = parseCsvRows(csvText);
@@ -2136,7 +2136,7 @@
           loginErrorBox.textContent =
             err && err.message
               ? err.message
-              : "Verification failed. Confirm your credentials and Google Sheet sharing settings.";
+              : "Verification failed. Confirm your details and try again.";
           loginErrorBox.classList.add("visible");
         } finally {
           submitBtn.disabled = false;
@@ -2234,7 +2234,7 @@
 
           e.target.reset();
           postTypeSelect.dispatchEvent(new Event("change"));
-          composerSuccessBox.textContent = "Post published and saved for visitors to view.";
+          composerSuccessBox.textContent = "Post published successfully.";
           composerSuccessBox.classList.add("visible");
         } catch (err) {
           // Keep post visible locally/default if remote request encounters an issue
@@ -2243,7 +2243,7 @@
           renderMediaFeed();
           composerErrorBox.textContent =
             (err && err.message ? err.message : "Remote save issue.") +
-            " Saved locally on this device; reload to check sheet sync.";
+            " Saved locally on this device.";
           composerErrorBox.classList.add("visible");
         } finally {
           publishBtn.disabled = false;
