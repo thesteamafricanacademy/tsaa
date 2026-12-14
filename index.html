@@ -475,8 +475,7 @@
       border-radius: 13px;
       display: block;
     }
-
-    /* Homepage Auto-Scrolling Highlights Strip */
+/* Homepage Auto-Scrolling Highlights Strip */
 .highlights-marquee-shell {
   position: relative;
   overflow: hidden;
@@ -511,10 +510,8 @@
 .highlights-track {
   display: flex;
   width: max-content;
-  gap: 1rem;
-  padding: 0 0.5rem;
   will-change: transform;
-  animation: marqueeRightToLeft 360s linear infinite; /* increase seconds for slower speed */
+  animation: marqueeRightToLeft 72s linear infinite; /* increase seconds for slower speed */
 }
 
 .highlights-marquee-shell:hover .highlights-track,
@@ -522,13 +519,12 @@
   animation-play-state: paused;
 }
 
+/* Each slide fills the full visible width of the marquee shell */
 .highlight-slide {
-  flex: 0 0 auto;
-  width: clamp(250px, 32vw, 340px);
-  height: 205px;
-  border-radius: 14px;
+  flex: 0 0 100%;
+  width: 100%;
+  height: clamp(260px, 55vw, 520px);
   overflow: hidden;
-  border: 1px solid var(--border);
   background: #090d16;
   position: relative;
 }
@@ -543,7 +539,7 @@
 
 .highlight-slide:hover img,
 .highlight-slide:focus-within img {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 @keyframes marqueeRightToLeft {
