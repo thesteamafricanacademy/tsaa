@@ -475,97 +475,74 @@
       border-radius: 13px;
       display: block;
     }
-/* Homepage Auto-Scrolling Highlights Strip */
-.highlights-marquee-shell {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 1rem 0;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-}
 
-.highlights-marquee-shell::before,
-.highlights-marquee-shell::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 44px;
-  z-index: 2;
-  pointer-events: none;
-}
+    /* Homepage Auto-Scrolling Highlights Strip */
+    .highlights-marquee-shell {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1rem 0;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
 
-.highlights-marquee-shell::before {
-  left: 0;
-  background: linear-gradient(90deg, var(--surface), transparent);
-}
+    .highlights-marquee-shell::before,
+    .highlights-marquee-shell::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 44px;
+      z-index: 2;
+      pointer-events: none;
+    }
 
-.highlights-marquee-shell::after {
-  right: 0;
-  background: linear-gradient(270deg, var(--surface), transparent);
-}
+    .highlights-marquee-shell::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--surface), transparent);
+    }
 
-.highlights-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: marqueeRightToLeft 72s linear infinite; /* increase seconds for slower speed */
-}
+    .highlights-marquee-shell::after {
+      right: 0;
+      background: linear-gradient(270deg, var(--surface), transparent);
+    }
 
-.highlights-marquee-shell:hover .highlights-track,
-.highlights-marquee-shell:focus-within .highlights-track {
-  animation-play-state: paused;
-}
+    .highlights-track {
+      display: flex;
+      width: max-content;
+      gap: 1rem;
+      padding: 0 0.5rem;
+      animation: marqueeRightToLeft 30s linear infinite;
+    }
 
-/* Each slide fills the full visible width of the marquee shell */
-.highlight-slide {
-  flex: 0 0 100%;
-  width: 100%;
-  height: clamp(260px, 55vw, 520px);
-  overflow: hidden;
-  background: #090d16;
-  position: relative;
-}
+    .highlights-marquee-shell:hover .highlights-track,
+    .highlights-marquee-shell:focus-within .highlights-track {
+      animation-play-state: paused;
+    }
 
-.highlight-slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.35s ease;
-}
+    .highlight-slide {
+      flex: 0 0 auto;
+      width: clamp(250px, 32vw, 340px);
+      height: 205px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #090d16;
+      position: relative;
+    }
 
-.highlight-slide:hover img,
-.highlight-slide:focus-within img {
-  transform: scale(1.03);
-}
+    .highlight-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
 
-@keyframes marqueeRightToLeft {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .highlights-track {
-    animation: none;
-  }
-
-  .highlight-slide img {
-    transition: none;
-  }
-
-  .highlight-slide:hover img,
-  .highlight-slide:focus-within img {
-    transform: none;
-  }
-}
-
+    .highlight-slide:hover img {
+      transform: scale(1.03);
+    }
 
     /* Buttons */
     .btn {
@@ -2310,10 +2287,9 @@
 
         // Homepage Auto-Scrolling Highlights (add your highlight picture paths from your repo):
         highlights: [
-          "highlight-1.png",
-          "highlight-2.png",
-          "highlight-3.png",
-          "highlight-4.png",
+          "images/highlight-1.jpg",
+          "images/highlight-2.jpg",
+          "images/highlight-3.jpg",
           "hero.jpg"
         ],
 
@@ -2343,16 +2319,16 @@
             name: "Survice Mokwena",
             role: "Founder & Academic Lead",
             bio: "Leads curriculum architecture and strategic partnerships across faculties.",
-            photo: "founder-survice.png"
+            photo: "images/leader-1.jpg"
           },
           {
             name: "Mapitsi Moeng",
             role: "Head of Webinars & Research",
             bio: "Coordinates The Steam Webinars, research, and community engagement.",
-            photo: "founder-mapitsi.png"
+            photo: "images/leader-2.jpg"
           },
           {
-            name: "Coming Soon",
+            name: "Moloko Maela",
             role: "Head of Marketing & Communications",
             bio: "Oversees media publishing, outreach, and communications.",
             photo: "images/leader-3.jpg"
