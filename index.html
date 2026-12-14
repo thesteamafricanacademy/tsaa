@@ -523,7 +523,7 @@
 
     .highlight-slide {
       flex: 0 0 auto;
-      width: clamp(250px, 32vw, 340px);
+      width: 75%; /* clamp(250px, 32vw, 340px); (this is what i changed from)*/
       height: 205px;
       border-radius: 14px;
       overflow: hidden;
@@ -537,7 +537,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.35s ease;
+      transition: transform 1.35s ease; /*i changed from 0.35*/
     }
 
     .highlight-slide:hover img {
