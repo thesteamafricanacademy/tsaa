@@ -561,9 +561,14 @@
       transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       transform: translateY(-2px);
       box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.22);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .btn-primary {
@@ -571,7 +576,7 @@
       color: #ffffff;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: #ea580c;
     }
 
@@ -580,7 +585,7 @@
       color: #0f172a;
     }
 
-    .btn-lime:hover {
+    .btn-lime:hover:not(:disabled) {
       background: #65a30d;
       color: #ffffff;
     }
@@ -590,7 +595,7 @@
       color: #ffffff;
     }
 
-    .btn-cobalt:hover {
+    .btn-cobalt:hover:not(:disabled) {
       background: var(--cobalt-dark);
     }
 
@@ -606,7 +611,7 @@
       border-color: var(--border);
     }
 
-    .btn-outline:hover {
+    .btn-outline:hover:not(:disabled) {
       border-color: var(--logo-blue);
       color: var(--logo-blue);
     }
@@ -701,6 +706,88 @@
       color: var(--muted);
       font-size: 0.95rem;
       margin-bottom: 0.85rem;
+    }
+
+    /* Vacancy Form Specific Styling */
+    .vacancy-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .vacancy-block-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .vacancy-step-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--cobalt);
+      background: var(--cobalt-soft);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .choice-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.25rem;
+    }
+
+    .choice-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.58rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .choice-pill:hover {
+      border-color: var(--logo-blue);
+    }
+
+    .choice-pill input[type="checkbox"] {
+      margin-top: 0.2rem;
+      accent-color: var(--cobalt);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .conditional-media-panel {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.95rem 1.05rem;
+      border-radius: 12px;
+      background: var(--coral-soft);
+      border-left: 4px solid var(--coral);
+    }
+
+    .conditional-media-panel.visible {
+      display: block;
+    }
+
+    .req-mark {
+      color: #dc2626;
     }
 
     /* Formatted Media Story Styling (Preserves author spacing & inline styles) */
@@ -1088,8 +1175,9 @@
 
     input[type="text"],
     input[type="email"],
-    input[type="password"],
+    input[type="tel"],
     input[type="url"],
+    input[type="password"],
     select,
     textarea,
     input[type="file"] {
@@ -1574,28 +1662,301 @@
       <div class="grid-2" id="mediaFeedGrid"></div>
     </section>
 
-    <!-- VIEW 5: VACANCY (Button 6 in Main Navigation) -->
+    <!-- VIEW 5: VACANCY (Button 6 in Main Navigation — Full Integrated Vacancy Form) -->
     <section id="view-vacancy" class="view">
       <div class="section-head">
         <div>
           <span class="tag tag-coral">Opportunities</span>
           <h2>Join our Team Today</h2>
-          <p>Vacancies at The Steam African Academy.</p>
+          <p>
+            Apply directly below to join The Steam African Academy as a tutor, research/study guide contributor,
+            media team member, or team coordinator.
+          </p>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <h3>Tutors</h3>
-          <p>Lead small-group tutorials in one of our faculties: Humanities, Science &amp; Agriculture, or Management &amp; Law.</p>
-          <a id="vacancyTutorFormLink" href="https://docs.google.com/forms" target="_blank" rel="noopener noreferrer" class="btn btn-cobalt">Apply</a>
+      <div class="notice-error" id="vacancyErrorBox"></div>
+      <div class="notice-success" id="vacancySuccessBox"></div>
+
+      <form id="vacancyApplicationForm" novalidate>
+        <!-- Step 1: Applicant Details -->
+        <div class="vacancy-block">
+          <div class="vacancy-block-head">
+            <span class="vacancy-step-badge">Step 1</span>
+            <h3>Applicant Details &amp; Contact</h3>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="vacFullName">Full Name <span class="req-mark">*</span></label>
+              <input type="text" id="vacFullName" name="fullName" required placeholder="e.g., Thabo Mokoena" />
+            </div>
+
+            <div class="field">
+              <label for="vacTitlePrefix">Title / Salutation</label>
+              <select id="vacTitlePrefix" name="titlePrefix">
+                <option value="">Select (Optional)</option>
+                <option value="Mr">Mr</option>
+                <option value="Ms">Ms</option>
+                <option value="Mrs">Mrs</option>
+                <option value="Mx">Mx</option>
+                <option value="Dr">Dr</option>
+                <option value="Prof">Prof</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="vacEmail">Email Address <span class="req-mark">*</span></label>
+              <input type="email" id="vacEmail" name="email" required placeholder="name@example.com" />
+            </div>
+
+            <div class="field">
+              <label for="vacPhone">Phone / WhatsApp Number <span class="req-mark">*</span></label>
+              <input type="tel" id="vacPhone" name="phone" required placeholder="e.g., +27 71 234 5678" />
+            </div>
+
+            <div class="field">
+              <label for="vacLocation">City / Town &amp; Province <span class="req-mark">*</span></label>
+              <input type="text" id="vacLocation" name="location" required placeholder="e.g., Polokwane, Limpopo" />
+            </div>
+
+            <div class="field">
+              <label for="vacStatus">Current Academic or Employment Status <span class="req-mark">*</span></label>
+              <select id="vacStatus" name="status" required>
+                <option value="">-- Select Status --</option>
+                <option value="Undergraduate Student">Undergraduate Student</option>
+                <option value="Honours / Postgraduate Student">Honours / Postgraduate Student</option>
+                <option value="Graduate / Early Career">Graduate / Early Career</option>
+                <option value="Employed Professional / Educator">Employed Professional / Educator</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 0;">
+            <label for="vacInstitution">University, College, or Organisation</label>
+            <input type="text" id="vacInstitution" name="institution" placeholder="e.g., University of Limpopo" />
+          </div>
         </div>
-        <div class="card">
-          <h3>Media Team Members</h3>
-          <p>Contribute news, cultural video stories, peer review, or campus/community outreach.</p>
-          <a id="vacancyGeneralFormLink" href="https://docs.google.com/forms" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Apply</a>
+
+        <!-- Step 2: Role Selection & Availability -->
+        <div class="vacancy-block">
+          <div class="vacancy-block-head">
+            <span class="vacancy-step-badge">Step 2</span>
+            <h3>Role Selection &amp; Availability</h3>
+          </div>
+
+          <div class="field">
+            <label>Role / Track Applying For <span class="req-mark">*</span></label>
+            <div class="choice-grid-2">
+              <label class="choice-pill">
+                <input type="checkbox" name="vacRoles" value="Tutor - Primary School (Grades 4-7)" data-track="academic" />
+                <span>Tutor — Primary School (Grades 4–7)</span>
+              </label>
+              <label class="choice-pill">
+                <input type="checkbox" name="vacRoles" value="Tutor - High School (Grades 8-12)" data-track="academic" />
+                <span>Tutor — High School (Grades 8–12)</span>
+              </label>
+              <label class="choice-pill">
+                <input type="checkbox" name="vacRoles" value="University Tutor - Humanities" data-track="academic" />
+                <span>University Tutor — Humanities</span>
+              </label>
+              <label class="choice-pill">
+                <input type="checkbox" name="vacRoles" value="University Tutor - Science & Agriculture" data-track="academic" />
+                <span>University Tutor — Science &amp; Agriculture</span>
+              </label>
+              <label class="choice-pill">
+                <input type="checkbox" name="vacRoles" value="University Tutor - Management & Law" data-track="academic" />
+                <span>University Tutor — Management &amp; Law</span>
+              </label>
+              <label class="choice-pill">
+                <input type="checkbox" name="vacRoles" value="University Tutor - Health Science" data-track="academic" />
+                <span>University Tutor — Health Science</span>
+              </label>
+              <label class="choice-pill">
+                <input type="checkbox" name="vacRoles" value="Research / Study Guide Contributor" data-track="academic" />
+                <span>Research / Study Guide Contributor</span>
+              </label>
+              <label class="choice-pill">
+                <input type="checkbox" name="vacRoles" value="Media, Content & Production Team" data-track="media" />
+                <span>Media, Content &amp; Production Team</span>
+              </label>
+              <label class="choice-pill">
+                <input type="checkbox" name="vacRoles" value="Team Leader / Coordinator" data-track="leadership" />
+                <span>Team Leader / Coordinator</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="vacEngagementType">Preferred Engagement Type <span class="req-mark">*</span></label>
+              <select id="vacEngagementType" name="engagementType" required>
+                <option value="">-- Select Engagement Type --</option>
+                <option value="Part-time / Session-based">Part-time / Session-based</option>
+                <option value="Project-based / Content creation">Project-based / Content creation</option>
+                <option value="Volunteer / Collaborator">Volunteer / Collaborator</option>
+                <option value="Open to either">Open to either</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="vacWeeklyHours">Weekly Availability <span class="req-mark">*</span></label>
+              <select id="vacWeeklyHours" name="weeklyHours" required>
+                <option value="">-- Select Weekly Hours --</option>
+                <option value="Less than 5 hours/week">Less than 5 hours / week</option>
+                <option value="5-10 hours/week">5–10 hours / week</option>
+                <option value="10-20 hours/week">10–20 hours / week</option>
+                <option value="Flexible / Event-based">Flexible / Event-based</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 0;">
+            <label>Preferred Working / Session Windows</label>
+            <div class="choice-grid-2">
+              <label class="choice-pill">
+                <input type="checkbox" name="vacSchedule" value="Weekday afternoons/evenings" />
+                <span>Weekday afternoons / evenings</span>
+              </label>
+              <label class="choice-pill">
+                <input type="checkbox" name="vacSchedule" value="Weekends" />
+                <span>Weekends</span>
+              </label>
+              <label class="choice-pill">
+                <input type="checkbox" name="vacSchedule" value="Flexible / Asynchronous" />
+                <span>Flexible / Asynchronous</span>
+              </label>
+            </div>
+          </div>
         </div>
-      </div>
+
+        <!-- Step 3: Academic & Technical Strengths -->
+        <div class="vacancy-block">
+          <div class="vacancy-block-head">
+            <span class="vacancy-step-badge">Step 3</span>
+            <h3>Subject, Academic &amp; Technical Strengths</h3>
+          </div>
+
+          <div class="field">
+            <label for="vacQualification">Highest Qualification Completed or Currently Pursuing <span class="req-mark">*</span></label>
+            <input type="text" id="vacQualification" name="qualification" required placeholder="e.g., BA Honours in English Language Teaching" />
+          </div>
+
+          <div class="field">
+            <label for="vacSubjects">Subjects, Modules, or Specialisation Areas <span class="req-mark">*</span></label>
+            <textarea id="vacSubjects" name="subjects" rows="3" required placeholder="List exact school grades/subjects, university module codes, or media/editorial specialisations..."></textarea>
+          </div>
+
+          <div class="conditional-media-panel" id="vacMediaGearBox">
+            <div class="field" style="margin-bottom: 0;">
+              <label for="vacMediaGear">Media Equipment &amp; Software Proficiency</label>
+              <input type="text" id="vacMediaGear" name="mediaGear" placeholder="e.g., Canon cameras, Godox lighting, DJI/RODE audio, video/photo editing tools" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 0.85rem;">
+            <label>Digital, Media &amp; Teaching Skills</label>
+            <div class="choice-grid-2">
+              <label class="choice-pill">
+                <input type="checkbox" name="vacSkills" value="Online Teaching / Google Meet Hosting" />
+                <span>Online Teaching / Google Meet Hosting</span>
+              </label>
+              <label class="choice-pill">
+                <input type="checkbox" name="vacSkills" value="Academic Writing & Study Guide Design" />
+                <span>Academic Writing &amp; Study Guide Design</span>
+              </label>
+              <label class="choice-pill">
+                <input type="checkbox" name="vacSkills" value="Photography & Videography" />
+                <span>Photography &amp; Videography</span>
+              </label>
+              <label class="choice-pill">
+                <input type="checkbox" name="vacSkills" value="Audio Recording & Podcasting" />
+                <span>Audio Recording &amp; Podcasting</span>
+              </label>
+              <label class="choice-pill">
+                <input type="checkbox" name="vacSkills" value="Graphic Design & Social Media" />
+                <span>Graphic Design &amp; Social Media</span>
+              </label>
+              <label class="choice-pill">
+                <input type="checkbox" name="vacSkills" value="Google Workspace (Docs, Sheets, Forms)" />
+                <span>Google Workspace (Docs, Sheets, Forms)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 0;">
+            <label>Access to Tools &amp; Workspace</label>
+            <div class="choice-grid-2">
+              <label class="choice-pill">
+                <input type="checkbox" name="vacTools" value="Laptop or desktop computer" />
+                <span>Laptop or desktop computer</span>
+              </label>
+              <label class="choice-pill">
+                <input type="checkbox" name="vacTools" value="Reliable internet / mobile data" />
+                <span>Reliable internet / mobile data</span>
+              </label>
+              <label class="choice-pill">
+                <input type="checkbox" name="vacTools" value="Camera / audio / lighting gear" />
+                <span>Camera / audio / lighting gear</span>
+              </label>
+              <label class="choice-pill">
+                <input type="checkbox" name="vacTools" value="Quiet space for online sessions" />
+                <span>Quiet space for online sessions</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Motivation, Portfolio & Declarations -->
+        <div class="vacancy-block">
+          <div class="vacancy-block-head">
+            <span class="vacancy-step-badge">Step 4</span>
+            <h3>Motivation, Portfolio &amp; Declarations</h3>
+          </div>
+
+          <div class="field">
+            <label for="vacMotivation">Why do you want to join The Steam African Academy? <span class="req-mark">*</span></label>
+            <textarea id="vacMotivation" name="motivation" rows="3" required placeholder="Share your motivation and how you hope to contribute (3–5 sentences)..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="vacExperience">Describe a time you explained a difficult concept, produced content, or coordinated a task <span class="req-mark">*</span></label>
+            <textarea id="vacExperience" name="experience" rows="3" required placeholder="Briefly describe what you did and the outcome..."></textarea>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="vacPortfolioLink">CV, Transcript, or Portfolio Link (Google Drive / LinkedIn / Showreel)</label>
+              <input type="url" id="vacPortfolioLink" name="portfolioLink" placeholder="https://drive.google.com/..." />
+            </div>
+
+            <div class="field">
+              <label for="vacReference">Academic or Professional Reference</label>
+              <input type="text" id="vacReference" name="reference" placeholder="Name, role, and contact (or 'Available on request')" />
+            </div>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="vacConfirmAccuracy" required />
+            <label for="vacConfirmAccuracy" style="font-weight: 500;">
+              I confirm that all information submitted in this application is accurate and truthful. <span class="req-mark">*</span>
+            </label>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="vacConfirmConsent" required />
+            <label for="vacConfirmConsent" style="font-weight: 500;">
+              I consent to The Steam African Academy storing and reviewing my details for recruitment and team coordination. <span class="req-mark">*</span>
+            </label>
+          </div>
+
+          <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-primary" id="vacancySubmitBtn">Submit Vacancy Application</button>
+            <button type="reset" class="btn btn-outline" id="vacancyResetBtn">Clear Form</button>
+          </div>
+        </div>
+      </form>
     </section>
 
     <!-- VIEW 6: PUBLISHED RESEARCH PAPERS & ARTICLES (In-Page PDF Reader + Download) -->
@@ -1976,16 +2337,16 @@
       };
 
       /* =====================================================================
-         2. GOOGLE FORMS, GOOGLE SHEETS & EXISTING APPS SCRIPT CONFIGURATION
-            - Spreadsheet ID: 1sXUz955Gva7at029dC-R-ADUywmdYeYUozdfdq0qINA
-            - Tab 1 ("login details"): Column A = username | Column B = Password
-            - Tab 2 ("media posts"): Columns A-E = author, date, title, body, mediaurl/name
+         2. GOOGLE FORMS, GOOGLE SHEETS & APPS SCRIPT CONFIGURATION
          ===================================================================== */
       const GOOGLE_FORM_URLS = {
         tutorials: "https://docs.google.com/forms/",
         vacancyTutor: "https://forms.gle/caF7ebywy7Y1Pptc9",
         vacancyGeneral: "https://forms.gle/caF7ebywy7Y1Pptc9"
       };
+
+      const VACANCY_WEB_APP_URL =
+        "https://script.google.com/macros/s/AKfycbzgISZqBOxfVbfaRbxHEnZlBhqoyHrGi-rxFwqlb0RpOZ0xT_jCuyXu92Q6ykdWFNTLZg/exec";
 
       const GOOGLE_SHEET_ID = "1sXUz955Gva7at029dC-R-ADUywmdYeYUozdfdq0qINA";
       const GOOGLE_SHEETS_LOGIN_CSV_URL =
@@ -2177,7 +2538,6 @@
         : [];
 
       if (highlightsTrack && highlightImages.length > 0) {
-        // Duplicate sequence for seamless continuous right-to-left loop
         const loopList = [...highlightImages, ...highlightImages];
         loopList.forEach((imgPath, index) => {
           const slide = document.createElement("div");
@@ -2202,9 +2562,6 @@
       document.getElementById("paymentPolicyDownload").href = REPOSITORY_ASSETS.policies.generalPayment;
       document.getElementById("footerPrivacyPolicyLink").href = REPOSITORY_ASSETS.policies.mainPrivacyPolicy;
       document.getElementById("footerGeneralPolicyLink").href = REPOSITORY_ASSETS.policies.generalPayment;
-
-      document.getElementById("vacancyTutorFormLink").href = GOOGLE_FORM_URLS.vacancyTutor;
-      document.getElementById("vacancyGeneralFormLink").href = GOOGLE_FORM_URLS.vacancyGeneral;
 
       const teamLeadersGrid = document.getElementById("teamLeadersGrid");
       REPOSITORY_ASSETS.teamLeaders.forEach((leader) => {
@@ -2326,7 +2683,106 @@
       });
 
       /* =====================================================================
-         7. TUTORIALS, PUBLISHING & FLOATING GATED EFT PAYMENT FLOW
+         7. INTEGRATED VACANCY FORM SUBMISSION TO APPS SCRIPT
+         ===================================================================== */
+      const vacancyForm = document.getElementById("vacancyApplicationForm");
+      const vacancyErrorBox = document.getElementById("vacancyErrorBox");
+      const vacancySuccessBox = document.getElementById("vacancySuccessBox");
+      const vacancySubmitBtn = document.getElementById("vacancySubmitBtn");
+      const vacancyResetBtn = document.getElementById("vacancyResetBtn");
+      const vacRoleCheckboxes = document.querySelectorAll('input[name="vacRoles"]');
+      const vacMediaGearBox = document.getElementById("vacMediaGearBox");
+
+      function syncVacancyMediaField() {
+        const hasMediaRole = Array.from(vacRoleCheckboxes).some(
+          (cb) => cb.checked && cb.getAttribute("data-track") === "media"
+        );
+        vacMediaGearBox.classList.toggle("visible", hasMediaRole);
+      }
+
+      vacRoleCheckboxes.forEach((cb) => cb.addEventListener("change", syncVacancyMediaField));
+
+      vacancyForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        vacancyErrorBox.classList.remove("visible");
+        vacancySuccessBox.classList.remove("visible");
+
+        const selectedRoles = Array.from(vacRoleCheckboxes)
+          .filter((cb) => cb.checked)
+          .map((cb) => cb.value);
+
+        if (selectedRoles.length === 0) {
+          vacancyErrorBox.textContent = "Please select at least one Role / Track in Step 2.";
+          vacancyErrorBox.classList.add("visible");
+          vacancyErrorBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          return;
+        }
+
+        if (!vacancyForm.checkValidity()) {
+          vacancyForm.reportValidity();
+          return;
+        }
+
+        const fd = new FormData(vacancyForm);
+        const payload = {
+          fullName: (fd.get("fullName") || "").toString().trim(),
+          titlePrefix: (fd.get("titlePrefix") || "").toString().trim(),
+          email: (fd.get("email") || "").toString().trim(),
+          phone: (fd.get("phone") || "").toString().trim(),
+          location: (fd.get("location") || "").toString().trim(),
+          status: (fd.get("status") || "").toString().trim(),
+          institution: (fd.get("institution") || "").toString().trim(),
+          roles: selectedRoles.join(", "),
+          engagementType: (fd.get("engagementType") || "").toString().trim(),
+          weeklyHours: (fd.get("weeklyHours") || "").toString().trim(),
+          schedule: fd.getAll("vacSchedule").join(", "),
+          qualification: (fd.get("qualification") || "").toString().trim(),
+          subjects: (fd.get("subjects") || "").toString().trim(),
+          mediaGear: (fd.get("mediaGear") || "").toString().trim(),
+          skills: fd.getAll("vacSkills").join(", "),
+          tools: fd.getAll("vacTools").join(", "),
+          motivation: (fd.get("motivation") || "").toString().trim(),
+          experience: (fd.get("experience") || "").toString().trim(),
+          portfolioLink: (fd.get("portfolioLink") || "").toString().trim(),
+          reference: (fd.get("reference") || "").toString().trim()
+        };
+
+        vacancySubmitBtn.disabled = true;
+        vacancySubmitBtn.textContent = "Submitting Application...";
+
+        try {
+          await fetch(VACANCY_WEB_APP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+
+          vacancySuccessBox.innerHTML =
+            `Application submitted for <strong>${escapeHtml(payload.fullName)}</strong> ` +
+            `(${escapeHtml(payload.roles)}). A confirmation email has been sent to <strong>${escapeHtml(payload.email)}</strong>.`;
+          vacancySuccessBox.classList.add("visible");
+          vacancyForm.reset();
+          vacMediaGearBox.classList.remove("visible");
+          vacancySuccessBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } catch (err) {
+          vacancyErrorBox.textContent = "Could not submit your application. Please check your connection and try again.";
+          vacancyErrorBox.classList.add("visible");
+          console.error(err);
+        } finally {
+          vacancySubmitBtn.disabled = false;
+          vacancySubmitBtn.textContent = "Submit Vacancy Application";
+        }
+      });
+
+      vacancyResetBtn.addEventListener("click", () => {
+        vacancyErrorBox.classList.remove("visible");
+        vacancySuccessBox.classList.remove("visible");
+        vacMediaGearBox.classList.remove("visible");
+      });
+
+      /* =====================================================================
+         8. TUTORIALS, PUBLISHING & FLOATING GATED EFT PAYMENT FLOW
          ===================================================================== */
       const paymentContextTitle = document.getElementById("paymentContextTitle");
       const liveRefPreview = document.getElementById("liveRefPreview");
@@ -2486,7 +2942,7 @@
       });
 
       /* =====================================================================
-         8. MEDIA HUB (Preserved Spacing, Rich Formatting, Read More Reader,
+         9. MEDIA HUB (Preserved Spacing, Rich Formatting, Read More Reader,
             & "Create Post" Button After Team Sign-In)
          ===================================================================== */
       const STORAGE_POSTS_KEY = "tsaa_media_posts_v1";
@@ -2546,7 +3002,6 @@
         const author = String(raw.author || raw.Author || "Team Member").trim();
         const date = String(raw.date || raw.Date || "").trim();
         const title = String(raw.title || raw.Title || "Untitled Post").trim();
-        // Do not trim body so author's leading/trailing spacing and line breaks remain intact
         const body = String(raw.body || raw.Body || "");
         const mediaUrl = String(
           raw.mediaUrl || raw["mediaurl/name"] || raw.mediaurl || raw.MediaUrl || ""
@@ -2871,7 +3326,6 @@
       }
 
       async function authenticateTeamMember(username, password) {
-        // 1. Try existing Apps Script Web App first (supports login check via POST or GET query)
         if (MEDIA_WEB_APP_URL) {
           try {
             const postRes = await fetch(MEDIA_WEB_APP_URL, {
@@ -2924,7 +3378,6 @@
           } catch (_) {}
         }
 
-        // 2. Fallback to Google Sheets CSV ("login details" tab)
         const csvResponse = await fetch(GOOGLE_SHEETS_LOGIN_CSV_URL, { cache: "no-store" });
         if (!csvResponse.ok) {
           throw new Error("Could not verify login details.");
@@ -3031,7 +3484,6 @@
           day: "numeric"
         });
 
-        // Columns A-E in "media posts": author, date, title, body, mediaurl/name
         const newPost = normalizePostItem({
           id: "post-" + Date.now(),
           type: postTypeSelect.value,
@@ -3091,7 +3543,7 @@
       });
 
       /* =====================================================================
-         9. RESEARCH PAPERS SUBPAGE & IN-PAGE PDF READER
+         10. RESEARCH PAPERS SUBPAGE & IN-PAGE PDF READER
          ===================================================================== */
       const researchPapersGrid = document.getElementById("researchPapersGrid");
       let activeResearchFilter = "all";
