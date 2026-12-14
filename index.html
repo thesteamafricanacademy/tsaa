@@ -2956,14 +2956,6 @@
           body: "An introductory conversation on the overuse of social media and its effects on the mind and interaction with others.",
           mediaUrl: "https://youtu.be/V7XEMsnl_9Y?si=p-xWH0rFX5TNsdBH"
         },
-        {
-          id: "seed-2",
-          author: "Editorial Desk",
-          date: "2026",
-          title: "Editorial Standard: News & Cultural Stories",
-          body: "Every news brief and cultural documentary published by the Academy undergoes direct human verification and primary-source confirmation prior to release.",
-          mediaUrl: ""
-        }
       ];
 
       let activePosts = [];
@@ -3104,7 +3096,7 @@
           mediaFeedGrid.innerHTML = `
             <div class="card">
               <h3>No posts in this view yet</h3>
-              <p style="margin-bottom:0;">Switch media filter tabs or publish a new post from the team portal.</p>
+              <p style="margin-bottom:0;">Switch media filter tabs.</p>
             </div>
           `;
           return;
@@ -3539,7 +3531,7 @@
           composerErrorBox.classList.add("visible");
         } finally {
           publishBtn.disabled = false;
-          publishBtn.textContent = "Publish to Media Page";
+          publishBtn.textContent = "Publish";
         }
       });
 
