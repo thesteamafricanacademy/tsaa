@@ -319,6 +319,15 @@
       }
     }
 
+    @keyframes marqueeRightToLeft {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
     .subpage-bar {
       display: none;
       align-items: center;
@@ -467,6 +476,74 @@
       display: block;
     }
 
+    /* Homepage Auto-Scrolling Highlights Strip */
+    .highlights-marquee-shell {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1rem 0;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .highlights-marquee-shell::before,
+    .highlights-marquee-shell::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 44px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .highlights-marquee-shell::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--surface), transparent);
+    }
+
+    .highlights-marquee-shell::after {
+      right: 0;
+      background: linear-gradient(270deg, var(--surface), transparent);
+    }
+
+    .highlights-track {
+      display: flex;
+      width: max-content;
+      gap: 1rem;
+      padding: 0 0.5rem;
+      animation: marqueeRightToLeft 30s linear infinite;
+    }
+
+    .highlights-marquee-shell:hover .highlights-track,
+    .highlights-marquee-shell:focus-within .highlights-track {
+      animation-play-state: paused;
+    }
+
+    .highlight-slide {
+      flex: 0 0 auto;
+      width: clamp(250px, 32vw, 340px);
+      height: 205px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #090d16;
+      position: relative;
+    }
+
+    .highlight-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .highlight-slide:hover img {
+      transform: scale(1.03);
+    }
+
     /* Buttons */
     .btn {
       display: inline-flex;
@@ -532,6 +609,12 @@
     .btn-outline:hover {
       border-color: var(--logo-blue);
       color: var(--logo-blue);
+    }
+
+    .btn-sm {
+      padding: 0.44rem 0.85rem;
+      font-size: 0.86rem;
+      border-radius: 10px;
     }
 
     .policy-link-btn {
@@ -603,6 +686,12 @@
       border-color: rgba(79, 110, 247, 0.45);
     }
 
+    .card.media-post-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
     .card h3 {
       font-size: 1.16rem;
       margin-bottom: 0.45rem;
@@ -614,8 +703,134 @@
       margin-bottom: 0.85rem;
     }
 
+    /* Formatted Media Story Styling (Preserves author spacing & inline styles) */
+    .media-post-body {
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 0.9rem;
+    }
+
+    .media-post-body.clamped {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .media-post-body.full-reader {
+      color: var(--ink);
+      font-size: 1.03rem;
+      line-height: 1.78;
+      margin-top: 0.75rem;
+    }
+
+    .media-post-body .font-serif {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 1.04em;
+    }
+
+    .media-post-body .font-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92em;
+      background: rgba(148, 163, 184, 0.14);
+      padding: 0.12rem 0.35rem;
+      border-radius: 6px;
+    }
+
+    .media-post-body .font-quote {
+      display: inline-block;
+      border-left: 3px solid var(--logo-blue);
+      padding-left: 0.7rem;
+      font-family: "Source Serif 4", Georgia, serif;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    .media-card-footer {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* Rich Text Editor Toolbar in Media Composer */
+    .rich-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      padding: 0.45rem 0.6rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .rich-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: "Source Sans 3", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.28rem 0.62rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .rich-btn:hover {
+      border-color: var(--logo-blue);
+      background: var(--cobalt-soft);
+    }
+
+    .rich-select {
+      width: auto !important;
+      padding: 0.28rem 0.55rem !important;
+      font-size: 0.84rem !important;
+      font-weight: 600;
+      border-radius: 7px !important;
+    }
+
+    .rich-editor-box {
+      width: 100%;
+      min-height: 150px;
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 0.75rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 0 0 10px 10px;
+      font-size: 0.96rem;
+      line-height: 1.68;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+      outline: none;
+    }
+
+    .rich-editor-box:focus {
+      border-color: var(--logo-blue);
+    }
+
+    .rich-editor-box:empty::before {
+      content: attr(data-placeholder);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
     .tag {
       display: inline-block;
+      align-self: flex-start;
       font-size: 0.76rem;
       font-weight: 700;
       padding: 0.22rem 0.65rem;
@@ -1114,6 +1329,21 @@
         </div>
       </div>
 
+      <!-- AUTO-SCROLLING HIGHLIGHTS SECTION (Right to Left from Repo Pictures) -->
+      <div class="section" id="homepageHighlightsSection">
+        <div class="section-head">
+          <div>
+            <h2>Highlights</h2>
+            <p>Recent moments, sessions, and visual updates from across the Academy.</p>
+          </div>
+          <button type="button" class="btn btn-outline" id="highlightsViewMoreBtn" data-nav="media">View More &rarr;</button>
+        </div>
+
+        <div class="highlights-marquee-shell" aria-label="Academy Highlights Gallery">
+          <div class="highlights-track" id="highlightsTrack"></div>
+        </div>
+      </div>
+
       <!-- CORE PILLARS -->
       <div class="section">
         <div class="section-head">
@@ -1344,7 +1574,7 @@
       <div class="grid-2" id="mediaFeedGrid"></div>
     </section>
 
-    <!-- VIEW 5: VACANCY (Button 5 in Main Navigation) -->
+    <!-- VIEW 5: VACANCY (Button 6 in Main Navigation) -->
     <section id="view-vacancy" class="view">
       <div class="section-head">
         <div>
@@ -1524,8 +1754,27 @@
           </div>
 
           <div class="field">
-            <label for="postBody">Story / Description *</label>
-            <textarea id="postBody" rows="3" required placeholder="Write the accompanying article, caption, or context..."></textarea>
+            <label for="postBodyEditor">Story / Description (Spacing &amp; Formatting Preserved) *</label>
+            <div class="rich-toolbar" role="toolbar" aria-label="Text formatting">
+              <button type="button" class="rich-btn" data-format-cmd="bold" title="Bold"><strong>B</strong></button>
+              <button type="button" class="rich-btn" data-format-cmd="italic" title="Italic"><em>I</em></button>
+              <button type="button" class="rich-btn" data-format-cmd="underline" title="Underline"><u>U</u></button>
+              <select id="postFontStyleSelect" class="rich-select" aria-label="Font styling">
+                <option value="">Font Style...</option>
+                <option value="serif">Academic Serif</option>
+                <option value="mono">Monospace</option>
+                <option value="quote">Pull Quote</option>
+                <option value="clear">Clear Formatting</option>
+              </select>
+            </div>
+            <div
+              id="postBodyEditor"
+              class="rich-editor-box"
+              contenteditable="true"
+              role="textbox"
+              aria-multiline="true"
+              data-placeholder="Write your article, caption, or story here. Your line breaks, spacing, bold, italics, underline, and font styles will appear exactly as written..."
+            ></div>
           </div>
 
           <button type="submit" class="btn btn-primary" id="publishMediaSubmitBtn">Publish to Media Page</button>
@@ -1622,6 +1871,23 @@
     </div>
   </div>
 
+  <!-- FLOATING MODAL 5: FULL MEDIA POST READER ("Read More") -->
+  <div class="modal-overlay" id="mediaReaderModalOverlay" role="dialog" aria-modal="true" aria-labelledby="mediaReaderTitle">
+    <div class="floating-window reader-window">
+      <div class="floating-header">
+        <div>
+          <span class="tag tag-lime" id="mediaReaderTag">Writing</span>
+          <h3 id="mediaReaderTitle">Post Title</h3>
+          <p id="mediaReaderMeta" style="color: var(--muted); font-size: 0.9rem;"></p>
+        </div>
+        <button type="button" class="btn btn-outline" data-close-modal="mediaReaderModalOverlay">Close &times;</button>
+      </div>
+
+      <div id="mediaReaderMediaSlot"></div>
+      <div id="mediaReaderBody" class="media-post-body full-reader"></div>
+    </div>
+  </div>
+
   <footer>
     <div class="footer-inner">
       <div>
@@ -1658,7 +1924,15 @@
         heroBackdropImage: "hero.jpg",
         heroShowcaseImage: "hero.jpg",
 
-        //Policies and Guidelines
+        // Homepage Auto-Scrolling Highlights (add your highlight picture paths from your repo):
+        highlights: [
+          "images/highlight-1.jpg",
+          "images/highlight-2.jpg",
+          "images/highlight-3.jpg",
+          "hero.jpg"
+        ],
+
+        // Policies and Guidelines
         policies: {
           tutorials: "docs/tutorials-policy-guidelines.pdf",
           publishing: "docs/publishing-policy-guidelines.pdf",
@@ -1678,7 +1952,7 @@
           }
         ],
 
-        //Team Leadership
+        // Team Leadership
         teamLeaders: [
           {
             name: "Survice Mokwena",
@@ -1724,7 +1998,7 @@
       const PUBLISHING_FEE_ZAR = 250;
 
       /* =====================================================================
-         3. UTILITY: HTML ESCAPING & FLOATING MODAL CONTROLLER
+         3. UTILITY: HTML ESCAPING, SAFE FORMATTED HTML & FLOATING MODAL CONTROLLER
          ===================================================================== */
       function escapeHtml(str) {
         return String(str || "")
@@ -1733,6 +2007,61 @@
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;")
           .replace(/'/g, "&#39;");
+      }
+
+      // Preserves exact spacing, line breaks, and safe formatting tags (b, strong, i, em, u, span font classes, br, p, div)
+      function sanitizeFormattedHtml(rawHtml) {
+        const template = document.createElement("template");
+        template.innerHTML = String(rawHtml || "");
+
+        const allowedTags = new Set(["B", "STRONG", "I", "EM", "U", "SPAN", "BR", "P", "DIV"]);
+        const allowedClasses = new Set(["font-serif", "font-mono", "font-quote"]);
+
+        function cleanNode(node) {
+          if (node.nodeType === Node.TEXT_NODE) {
+            return escapeHtml(node.textContent);
+          }
+          if (node.nodeType !== Node.ELEMENT_NODE) {
+            return "";
+          }
+
+          const tag = node.tagName.toUpperCase();
+          let inner = "";
+          node.childNodes.forEach((child) => {
+            inner += cleanNode(child);
+          });
+
+          if (tag === "BR") {
+            return "<br>";
+          }
+          if (tag === "DIV" || tag === "P") {
+            return inner + "\n";
+          }
+          if (!allowedTags.has(tag)) {
+            return inner;
+          }
+          if (tag === "SPAN") {
+            const validCls = Array.from(node.classList).filter((c) => allowedClasses.has(c));
+            const styleAttr = node.getAttribute("style") || "";
+            const inlineParts = [];
+            if (/font-weight\s*:\s*(bold|[6-9]00)/i.test(styleAttr)) inlineParts.push("font-weight:700");
+            if (/font-style\s*:\s*italic/i.test(styleAttr)) inlineParts.push("font-style:italic");
+            if (/text-decoration[^;]*underline/i.test(styleAttr)) inlineParts.push("text-decoration:underline");
+
+            const clsStr = validCls.length ? ` class="${validCls.join(" ")}"` : "";
+            const stStr = inlineParts.length ? ` style="${inlineParts.join(";")}"` : "";
+            return `<span${clsStr}${stStr}>${inner}</span>`;
+          }
+
+          const lower = tag.toLowerCase();
+          return `<${lower}>${inner}</${lower}>`;
+        }
+
+        let output = "";
+        template.content.childNodes.forEach((child) => {
+          output += cleanNode(child);
+        });
+        return output.replace(/\n+$/, "");
       }
 
       function openModal(modalId) {
@@ -1749,6 +2078,10 @@
         if (modalId === "pdfReaderModalOverlay") {
           const iframe = document.getElementById("pdfReaderIframe");
           if (iframe) iframe.src = "about:blank";
+        }
+        if (modalId === "mediaReaderModalOverlay") {
+          const mediaSlot = document.getElementById("mediaReaderMediaSlot");
+          if (mediaSlot) mediaSlot.innerHTML = "";
         }
         const anyOpen = document.querySelector(".modal-overlay.visible");
         if (!anyOpen) {
@@ -1779,7 +2112,7 @@
       });
 
       /* =====================================================================
-         4. APPLY REPOSITORY IMAGES & POLICY LINKS
+         4. APPLY REPOSITORY IMAGES, HIGHLIGHTS MARQUEE & POLICY LINKS
          ===================================================================== */
       const headerLogoImg = document.getElementById("headerLogoImg");
       const headerBrandWordmark = document.getElementById("headerBrandWordmark");
@@ -1834,6 +2167,33 @@
           "--hero-bg-image",
           `url("${REPOSITORY_ASSETS.heroBackdropImage}")`
         );
+      }
+
+      // Render Homepage Auto-Scrolling Highlights Marquee (Right to Left from Repo Pictures)
+      const highlightsTrack = document.getElementById("highlightsTrack");
+      const homepageHighlightsSection = document.getElementById("homepageHighlightsSection");
+      const highlightImages = Array.isArray(REPOSITORY_ASSETS.highlights)
+        ? REPOSITORY_ASSETS.highlights.filter(Boolean)
+        : [];
+
+      if (highlightsTrack && highlightImages.length > 0) {
+        // Duplicate sequence for seamless continuous right-to-left loop
+        const loopList = [...highlightImages, ...highlightImages];
+        loopList.forEach((imgPath, index) => {
+          const slide = document.createElement("div");
+          slide.className = "highlight-slide";
+          const img = document.createElement("img");
+          img.src = imgPath;
+          img.alt = `The Steam African Academy Highlight ${(index % highlightImages.length) + 1}`;
+          img.loading = "lazy";
+          img.onerror = () => {
+            slide.style.display = "none";
+          };
+          slide.appendChild(img);
+          highlightsTrack.appendChild(slide);
+        });
+      } else if (homepageHighlightsSection) {
+        homepageHighlightsSection.style.display = "none";
       }
 
       document.getElementById("tutorialsPolicyDownload").href = REPOSITORY_ASSETS.policies.tutorials;
@@ -2126,7 +2486,8 @@
       });
 
       /* =====================================================================
-         8. MEDIA HUB & EXISTING WEB APP SCRIPT SIGN-IN ("login details" & "media posts")
+         8. MEDIA HUB (Preserved Spacing, Rich Formatting, Read More Reader,
+            & "Create Post" Button After Team Sign-In)
          ===================================================================== */
       const STORAGE_POSTS_KEY = "tsaa_media_posts_v1";
       const DEFAULT_POSTS = [
@@ -2185,7 +2546,8 @@
         const author = String(raw.author || raw.Author || "Team Member").trim();
         const date = String(raw.date || raw.Date || "").trim();
         const title = String(raw.title || raw.Title || "Untitled Post").trim();
-        const body = String(raw.body || raw.Body || "").trim();
+        // Do not trim body so author's leading/trailing spacing and line breaks remain intact
+        const body = String(raw.body || raw.Body || "");
         const mediaUrl = String(
           raw.mediaUrl || raw["mediaurl/name"] || raw.mediaurl || raw.MediaUrl || ""
         ).trim();
@@ -2241,6 +2603,40 @@
         }
       }
 
+      function openMediaPostReader(post) {
+        const tagEl = document.getElementById("mediaReaderTag");
+        const titleEl = document.getElementById("mediaReaderTitle");
+        const metaEl = document.getElementById("mediaReaderMeta");
+        const mediaSlot = document.getElementById("mediaReaderMediaSlot");
+        const bodyEl = document.getElementById("mediaReaderBody");
+
+        tagEl.className = "tag " + (
+          post.type === "video" ? "tag-cobalt" : post.type === "picture" ? "tag-coral" : "tag-lime"
+        );
+        tagEl.textContent =
+          post.type === "video" ? "Video Content" : post.type === "picture" ? "Photography" : "Writing";
+
+        titleEl.textContent = post.title;
+        metaEl.textContent = post.date ? `By ${post.author} • ${post.date}` : `By ${post.author}`;
+
+        mediaSlot.innerHTML = "";
+        if (post.type === "video") {
+          const embedUrl = toYouTubeEmbedUrl(post.mediaUrl);
+          if (embedUrl) {
+            mediaSlot.innerHTML = `
+              <div class="video-frame-shell">
+                <iframe src="${escapeHtml(embedUrl)}" title="${escapeHtml(post.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+            `;
+          }
+        } else if (post.type === "picture" && post.mediaUrl) {
+          mediaSlot.innerHTML = `<img class="media-picture" src="${escapeHtml(post.mediaUrl)}" alt="${escapeHtml(post.title)}" onerror="this.style.display='none'" />`;
+        }
+
+        bodyEl.innerHTML = sanitizeFormattedHtml(post.body);
+        openModal("mediaReaderModalOverlay");
+      }
+
       function renderMediaFeed() {
         const filtered = activePosts.filter((p) =>
           activeMediaFilter === "all" ? true : p.type === activeMediaFilter
@@ -2260,7 +2656,10 @@
 
         filtered.forEach((post) => {
           const article = document.createElement("article");
-          article.className = "card";
+          article.className = "card media-post-card";
+          article.setAttribute("tabindex", "0");
+          article.setAttribute("role", "button");
+          article.setAttribute("aria-label", `Read post: ${post.title}`);
 
           let mediaHtml = "";
           let tagClass = "tag-lime";
@@ -2288,14 +2687,30 @@
           const safeAuthor = escapeHtml(post.author);
           const safeDate = escapeHtml(post.date);
           const metaLine = safeDate ? `By ${safeAuthor} &bull; ${safeDate}` : `By ${safeAuthor}`;
+          const formattedBodyHtml = sanitizeFormattedHtml(post.body);
 
           article.innerHTML = `
             <span class="tag ${tagClass}">${tagLabel}</span>
             ${mediaHtml}
             <h3>${escapeHtml(post.title)}</h3>
-            <p>${escapeHtml(post.body)}</p>
-            <div style="font-size:0.82rem; color:var(--muted);">${metaLine}</div>
+            <div class="media-post-body clamped">${formattedBodyHtml}</div>
+            <div class="media-card-footer">
+              <span style="font-size:0.82rem; color:var(--muted);">${metaLine}</span>
+              <button type="button" class="btn btn-outline btn-sm read-more-post-btn">Read More</button>
+            </div>
           `;
+
+          article.addEventListener("click", () => {
+            openMediaPostReader(post);
+          });
+
+          article.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openMediaPostReader(post);
+            }
+          });
+
           mediaFeedGrid.appendChild(article);
         });
       }
@@ -2352,6 +2767,44 @@
       renderMediaFeed();
       loadSharedMediaPosts();
 
+      // Rich-Text Editor Controls for Media Composer
+      const postBodyEditor = document.getElementById("postBodyEditor");
+      const postFontStyleSelect = document.getElementById("postFontStyleSelect");
+
+      document.querySelectorAll("[data-format-cmd]").forEach((btn) => {
+        btn.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+        });
+        btn.addEventListener("click", () => {
+          const cmd = btn.getAttribute("data-format-cmd");
+          postBodyEditor.focus();
+          document.execCommand(cmd, false, null);
+        });
+      });
+
+      postFontStyleSelect.addEventListener("change", () => {
+        const val = postFontStyleSelect.value;
+        postBodyEditor.focus();
+        const selection = window.getSelection();
+
+        if (val === "clear") {
+          document.execCommand("removeFormat", false, null);
+          if (selection && selection.rangeCount > 0 && !selection.isCollapsed) {
+            const text = selection.toString();
+            document.execCommand("insertText", false, text);
+          }
+        } else if (val && selection && selection.rangeCount > 0 && !selection.isCollapsed) {
+          const range = selection.getRangeAt(0);
+          const span = document.createElement("span");
+          span.className = `font-${val}`;
+          span.appendChild(range.extractContents());
+          range.insertNode(span);
+          selection.removeAllRanges();
+        }
+
+        postFontStyleSelect.value = "";
+      });
+
       // Team Login via existing Web App Script + Google Sheets ("login details": Col A = username, Col B = Password)
       const toggleTeamLoginBtn = document.getElementById("toggleTeamLoginBtn");
       const teamLoginForm = document.getElementById("teamLoginForm");
@@ -2365,6 +2818,15 @@
 
       toggleTeamLoginBtn.addEventListener("click", () => {
         loginErrorBox.classList.remove("visible");
+        composerErrorBox.classList.remove("visible");
+        composerSuccessBox.classList.remove("visible");
+        if (authenticatedUser) {
+          teamLoginFormWrap.style.display = "none";
+          teamComposerWrap.style.display = "block";
+        } else {
+          teamComposerWrap.style.display = "none";
+          teamLoginFormWrap.style.display = "block";
+        }
         openModal("teamModalOverlay");
       });
 
@@ -2492,7 +2954,9 @@
           }
 
           authenticatedUser = username;
-          toggleTeamLoginBtn.textContent = `Signed in: ${username}`;
+          toggleTeamLoginBtn.textContent = "+ Create Post";
+          toggleTeamLoginBtn.classList.remove("btn-outline");
+          toggleTeamLoginBtn.classList.add("btn-primary");
           teamLoginFormWrap.style.display = "none";
           teamComposerWrap.style.display = "block";
           teamLoginForm.reset();
@@ -2511,6 +2975,8 @@
       document.getElementById("teamLogoutBtn").addEventListener("click", () => {
         authenticatedUser = null;
         toggleTeamLoginBtn.textContent = "Sign In";
+        toggleTeamLoginBtn.classList.remove("btn-primary");
+        toggleTeamLoginBtn.classList.add("btn-outline");
         composerErrorBox.classList.remove("visible");
         composerSuccessBox.classList.remove("visible");
         teamComposerWrap.style.display = "none";
@@ -2550,7 +3016,15 @@
 
         const title = document.getElementById("postTitle").value.trim();
         const mediaUrl = postMediaUrl.value.trim();
-        const body = document.getElementById("postBody").value.trim();
+        const plainTextCheck = postBodyEditor.textContent.trim();
+        if (!plainTextCheck) {
+          composerErrorBox.textContent = "Please write your story or description before publishing.";
+          composerErrorBox.classList.add("visible");
+          postBodyEditor.focus();
+          return;
+        }
+
+        const formattedBody = sanitizeFormattedHtml(postBodyEditor.innerHTML);
         const dateStr = new Date().toLocaleDateString("en-ZA", {
           year: "numeric",
           month: "short",
@@ -2564,7 +3038,7 @@
           author: authenticatedUser,
           date: dateStr,
           title,
-          body,
+          body: formattedBody,
           mediaUrl
         });
 
@@ -2598,6 +3072,7 @@
           renderMediaFeed();
 
           e.target.reset();
+          postBodyEditor.innerHTML = "";
           postTypeSelect.dispatchEvent(new Event("change"));
           composerSuccessBox.textContent = "Post published successfully.";
           composerSuccessBox.classList.add("visible");
