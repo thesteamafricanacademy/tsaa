@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vacancies | The Steam African Academy</title>
+  <style>
+    /* =========================================
+       1. THEME VARIABLES & FORMAL TYPOGRAPHY
+       ========================================= */
+    :root {
+      /* Light Mode (Default) */
+      --bg-page: #f6f8fa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f0f4f8;
+      --text-primary: #14213d;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-primary: #1b365d;   /* Deep Academic Navy */
+      --accent-secondary: #0f766e; /* Webinar Teal Accent */
+      --accent-gold: #b45309;      /* Warm Academic Gold */
+      --border-color: #cbd5e1;
+      --border-focus: #0f766e;
+      --btn-text: #ffffff;
+      --shadow-sm: 0 2px 8px rgba(20, 33, 61, 0.06);
+      --shadow-md: 0 10px 28px rgba(20, 33, 61, 0.09);
+      --danger: #b91c1c;
+      --success-bg: #ecfdf5;
+      --success-border: #6ee7b7;
+      --success-text: #065f46;
+
+      /* Formal Academic Font Stack */
+      --font-serif: "Georgia", "Times New Roman", "Liberation Serif", serif;
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Roboto", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-surface: #131c31;
+      --bg-subtle: #1b2640;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #2dd4bf;
+      --accent-gold: #f59e0b;
+      --border-color: #2d3b59;
+      --border-focus: #2dd4bf;
+      --btn-text: #0b1120;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --danger: #f87171;
+      --success-bg: #064e3b;
+      --success-border: #059669;
+      --success-text: #d1fae5;
+    }
+
+    /* =========================================
+       2. RESET & BASE LAYOUT
+       ========================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================
+       3. HEADER & SUB-PAGE NAVIGATION
+       ========================================= */
+    .site-header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      letter-spacing: 0.01em;
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.48rem 0.95rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 6px;
+      text-decoration: none;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent-secondary);
+      color: var(--accent-secondary);
+    }
+
+    .nav-btn.active {
+      background-color: var(--accent-primary);
+      color: var(--btn-text);
+      border-color: var(--accent-primary);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.48rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent-gold);
+    }
+
+    /* =========================================
+       4. MAIN CONTAINER & INTRO BANNER
+       ========================================= */
+    .main-container {
+      width: 100%;
+      max-width: 840px;
+      margin: 2rem auto 3.5rem;
+      padding: 0 1.25rem;
+      flex: 1;
+    }
+
+    .page-intro {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--accent-secondary);
+      border-radius: 10px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .page-intro h1 {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .page-intro p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .intro-meta {
+      margin-top: 0.9rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .intro-meta strong {
+      color: var(--text-primary);
+    }
+
+    /* =========================================
+       5. FORM SECTIONS & INPUT CONTROLS
+       ========================================= */
+    .form-section {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-number {
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-secondary);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .required-star {
+      color: var(--danger);
+      margin-left: 2px;
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.68rem 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+      background-color: var(--bg-surface);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 96px;
+    }
+
+    /* Checkboxes & Radio Lists */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-top: 0.35rem;
+    }
+
+    .choice-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 0.35rem;
+    }
+
+    .choice-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.6rem 0.75rem;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .choice-item:hover {
+      border-color: var(--accent-secondary);
+    }
+
+    .choice-item input[type="checkbox"],
+    .choice-item input[type="radio"] {
+      margin-top: 0.22rem;
+      accent-color: var(--accent-secondary);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Conditional Role Callout */
+    .conditional-box {
+      margin-top: 1.15rem;
+      padding: 1.1rem 1.25rem;
+      background-color: var(--bg-subtle);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: 6px;
+      display: none;
+    }
+
+    .conditional-box.visible {
+      display: block;
+    }
+
+    /* =========================================
+       6. SUBMIT BAR & FEEDBACK BANNER
+       ========================================= */
+    .submit-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .btn-submit {
+      padding: 0.85rem 2rem;
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--btn-text);
+      background-color: var(--accent-primary);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: opacity 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      opacity: 0.92;
+    }
+
+    .btn-submit:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-reset {
+      padding: 0.75rem 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      color: var(--text-primary);
+      border-color: var(--text-muted);
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 1.15rem 1.4rem;
+      border-radius: 8px;
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      font-size: 0.94rem;
+    }
+
+    .status-banner.visible {
+      display: block;
+    }
+
+    /* =========================================
+       7. FOOTER & RESPONSIVE ADJUSTMENTS
+       ========================================= */
+    .site-footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+    }
+
+    @media (max-width: 680px) {
+      .grid-2,
+      .choice-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .page-intro,
+      .form-section {
+        padding: 1.35rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sub-page Navigation Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-title">The Steam African Academy</span>
+        <span class="brand-subtitle">Collaborator &amp; Tutor Vacancies</span>
+      </div>
+
+      <nav class="header-actions" aria-label="Page navigation">
+        <a href="index.html" class="nav-btn">Home</a>
+        <a href="vacancy.html" class="nav-btn active" aria-current="page">Vacancy</a>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle color theme">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeLabel">Dark Mode</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Introductory Overview -->
+    <section class="page-intro">
+      <h1>Join Our Academic &amp; Media Team</h1>
+      <p>
+        The Steam African Academy invites applications from dedicated tutors, research contributors,
+        study guide writers, and media production collaborators across Primary, High School, and University divisions.
+      </p>
+      <div class="intro-meta">
+        Official Correspondence: <strong>thesteam.aa@gmail.com</strong> &bull; Fields marked with
+        <span class="required-star">*</span> are required.
+      </div>
+    </section>
+
+    <!-- Application Form -->
+    <form id="vacancyForm" novalidate>
+
+      <!-- SECTION 1: APPLICANT DETAILS -->
+      <section class="form-section" aria-labelledby="sec1-heading">
+        <div class="section-header">
+          <span class="section-number">Section 1</span>
+          <h2 id="sec1-heading" class="section-title">Applicant Details &amp; Contact</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="field-label" for="fullName">Full Name <span class="required-star">*</span></label>
+            <input type="text" id="fullName" name="fullName" placeholder="e.g., Thabo Mokoena" required />
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="titlePrefix">Title / Preferred Salutation</label>
+            <select id="titlePrefix" name="titlePrefix">
+              <option value="">Select (Optional)</option>
+              <option value="Mr">Mr</option>
+              <option value="Ms">Ms</option>
+              <option value="Mrs">Mrs</option>
+              <option value="Mx">Mx</option>
+              <option value="Dr">Dr</option>
+              <option value="Prof">Prof</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="field-label" for="email">Email Address <span class="required-star">*</span></label>
+            <input type="email" id="email" name="email" placeholder="name@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="phone">Phone / WhatsApp Number <span class="required-star">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="e.g., +27 71 234 5678" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="field-label" for="location">Current City / Town &amp; Province <span class="required-star">*</span></label>
+            <input type="text" id="location" name="location" placeholder="e.g., Polokwane, Limpopo" required />
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="status">Current Academic or Employment Status <span class="required-star">*</span></label>
+            <select id="status" name="status" required>
+              <option value="">-- Select Current Status --</option>
+              <option value="Undergraduate Student">Undergraduate Student</option>
+              <option value="Honours / Postgraduate Student">Honours / Postgraduate Student</option>
+              <option value="Graduate / Early Career">Graduate / Early Career</option>
+              <option value="Employed Professional / Educator">Employed Professional / Educator</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="institution">University, College, or Organisation</label>
+          <input type="text" id="institution" name="institution" placeholder="e.g., University of Limpopo" />
+        </div>
+      </section>
+
+      <!-- SECTION 2: ROLE SELECTION & AVAILABILITY -->
+      <section class="form-section" aria-labelledby="sec2-heading">
+        <div class="section-header">
+          <span class="section-number">Section 2</span>
+          <h2 id="sec2-heading" class="section-title">Role Selection &amp; Availability</h2>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label">Role / Track Applying For <span class="required-star">*</span></label>
+          <span class="field-hint">Select all roles that match your strengths.</span>
+
+          <div class="choice-grid">
+            <label class="choice-item">
+              <input type="checkbox" name="roles" value="Tutor - Primary School (Grades 4-7)" data-track="academic" />
+              <span>Tutor — Primary School (Grades 4–7)</span>
+            </label>
+            <label class="choice-item">
+              <input type="checkbox" name="roles" value="Tutor - High School (Grades 8-12)" data-track="academic" />
+              <span>Tutor — High School (Grades 8–12)</span>
+            </label>
+            <label class="choice-item">
+              <input type="checkbox" name="roles" value="University Tutor - Humanities" data-track="academic" />
+              <span>University Tutor — Humanities</span>
+            </label>
+            <label class="choice-item">
+              <input type="checkbox" name="roles" value="University Tutor - Science & Agriculture" data-track="academic" />
+              <span>University Tutor — Science &amp; Agriculture</span>
+            </label>
+            <label class="choice-item">
+              <input type="checkbox" name="roles" value="University Tutor - Management & Law" data-track="academic" />
+              <span>University Tutor — Management &amp; Law</span>
+            </label>
+            <label class="choice-item">
+              <input type="checkbox" name="roles" value="University Tutor - Health Science" data-track="academic" />
+              <span>University Tutor — Health Science</span>
+            </label>
+            <label class="choice-item">
+              <input type="checkbox" name="roles" value="Research / Study Guide Contributor" data-track="academic" />
+              <span>Research / Study Guide Contributor</span>
+            </label>
+            <label class="choice-item">
+              <input type="checkbox" name="roles" value="Media, Content & Production Team" data-track="media" />
+              <span>Media, Content &amp; Production Team</span>
+            </label>
+            <label class="choice-item">
+              <input type="checkbox" name="roles" value="Team Leader / Coordinator" data-track="leadership" />
+              <span>Team Leader / Coordinator</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="field-label" for="engagementType">Preferred Engagement Type <span class="required-star">*</span></label>
+            <select id="engagementType" name="engagementType" required>
+              <option value="">-- Select Engagement Type --</option>
+              <option value="Part-time / Session-based">Part-time / Session-based</option>
+              <option value="Project-based / Content creation">Project-based / Content creation</option>
+              <option value="Volunteer / Collaborator">Volunteer / Collaborator</option>
+              <option value="Open to either">Open to either</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="weeklyHours">Weekly Availability <span class="required-star">*</span></label>
+            <select id="weeklyHours" name="weeklyHours" required>
+              <option value="">-- Select Weekly Hours --</option>
+              <option value="Less than 5 hours/week">Less than 5 hours / week</option>
+              <option value="5-10 hours/week">5–10 hours / week</option>
+              <option value="10-20 hours/week">10–20 hours / week</option>
+              <option value="Flexible / Event-based">Flexible / Event-based</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label">Preferred Working / Session Windows</label>
+          <div class="choice-grid">
+            <label class="choice-item">
+              <input type="checkbox" name="schedule" value="Weekday afternoons/evenings" />
+              <span>Weekday afternoons / evenings</span>
+            </label>
+            <label class="choice-item">
+              <input type="checkbox" name="schedule" value="Weekends" />
+              <span>Weekends</span>
+            </label>
+            <label class="choice-item">
+              <input type="checkbox" name="schedule" value="Flexible / Asynchronous" />
+              <span>Flexible / Asynchronous</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: ACADEMIC & TECHNICAL STRENGTHS -->
+      <section class="form-section" aria-labelledby="sec3-heading">
+        <div class="section-header">
+          <span class="section-number">Section 3</span>
+          <h2 id="sec3-heading" class="section-title">Subject, Academic &amp; Technical Strengths</h2>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="qualification">Highest Qualification Completed or Currently Pursuing <span class="required-star">*</span></label>
+          <input type="text" id="qualification" name="qualification" placeholder="e.g., BA Honours in English Language Teaching / BSc Mathematics" required />
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="subjects">Subjects, Modules, or Specialisation Areas <span class="required-star">*</span></label>
+          <span class="field-hint">List exact school grades/subjects, university module codes, or media/editorial specialisations.</span>
+          <textarea id="subjects" name="subjects" placeholder="e.g., Grade 10–12 Physical Sciences & Mathematics; University Academic Literacy (HFEA000 / HFEB000); or Video Editing & Podcast Production." required></textarea>
+        </div>
+
+        <!-- Conditional Media Equipment Box -->
+        <div id="mediaConditionalBox" class="conditional-box" aria-live="polite">
+          <label class="field-label" for="mediaGear">Media Equipment &amp; Software Proficiency</label>
+          <span class="field-hint">Since you selected Media/Production, list any cameras, microphones, lighting, or editing software you operate.</span>
+          <input type="text" id="mediaGear" name="mediaGear" placeholder="e.g., Canon DSLR/Mirrorless, Rode/DJI mics, Premiere Pro, CapCut, Canva" />
+        </div>
+
+        <div class="form-group" style="margin-top: 1.25rem;">
+          <label class="field-label">Digital, Media &amp; Teaching Skills</label>
+          <div class="choice-grid">
+            <label class="choice-item">
+              <input type="checkbox" name="skills" value="Online Teaching / Google Meet Hosting" />
+              <span>Online Teaching / Google Meet Hosting</span>
+            </label>
+            <label class="choice-item">
+              <input type="checkbox" name="skills" value="Academic Writing & Study Guide Design" />
+              <span>Academic Writing &amp; Study Guide Design</span>
+            </label>
+            <label class="choice-item">
+              <input type="checkbox" name="skills" value="Photography & Videography" />
+              <span>Photography &amp; Videography</span>
+            </label>
+            <label class="choice-item">
+              <input type="checkbox" name="skills" value="Audio Recording & Podcasting" />
+              <span>Audio Recording &amp; Podcasting</span>
+            </label>
+            <label class="choice-item">
+              <input type="checkbox" name="skills" value="Graphic Design & Social Media" />
+              <span>Graphic Design &amp; Social Media</span>
+            </label>
+            <label class="choice-item">
+              <input type="checkbox" name="skills" value="Google Workspace (Docs, Sheets, Forms)" />
+              <span>Google Workspace (Docs, Sheets, Forms)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label">Access to Tools &amp; Workspace</label>
+          <div class="choice-grid">
+            <label class="choice-item">
+              <input type="checkbox" name="tools" value="Laptop or desktop computer" />
+              <span>Laptop or desktop computer</span>
+            </label>
+            <label class="choice-item">
+              <input type="checkbox" name="tools" value="Reliable internet / mobile data" />
+              <span>Reliable internet / mobile data</span>
+            </label>
+            <label class="choice-item">
+              <input type="checkbox" name="tools" value="Camera / audio / lighting gear" />
+              <span>Camera / audio / lighting gear</span>
+            </label>
+            <label class="choice-item">
+              <input type="checkbox" name="tools" value="Quiet space for online sessions" />
+              <span>Quiet space for online sessions</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: MOTIVATION & PRACTICAL FIT -->
+      <section class="form-section" aria-labelledby="sec4-heading">
+        <div class="section-header">
+          <span class="section-number">Section 4</span>
+          <h2 id="sec4-heading" class="section-title">Motivation &amp; Practical Fit</h2>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="motivation">Why do you want to join The Steam African Academy? <span class="required-star">*</span></label>
+          <span class="field-hint">Briefly share your motivation and how you hope to contribute (3–5 sentences).</span>
+          <textarea id="motivation" name="motivation" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="experience">Describe a time you explained a difficult concept, produced content, or coordinated a task <span class="required-star">*</span></label>
+          <textarea id="experience" name="experience" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="portfolioLink">CV, Academic Transcript, or Portfolio Link (Google Drive / LinkedIn / Showreel)</label>
+          <span class="field-hint">Ensure link sharing permissions are set to "Anyone with the link can view".</span>
+          <input type="url" id="portfolioLink" name="portfolioLink" placeholder="https://drive.google.com/..." />
+        </div>
+      </section>
+
+      <!-- SECTION 5: DECLARATIONS & CONSENT -->
+      <section class="form-section" aria-labelledby="sec5-heading">
+        <div class="section-header">
+          <span class="section-number">Section 5</span>
+          <h2 id="sec5-heading" class="section-title">Declarations &amp; Consent</h2>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="reference">Academic or Professional Reference</label>
+          <input type="text" id="reference" name="reference" placeholder="Name, role, and contact details (or write 'Available on request')" />
+        </div>
+
+        <div class="choice-stack">
+          <label class="choice-item">
+            <input type="checkbox" id="confirmAccuracy" name="confirmAccuracy" required />
+            <span>I confirm that all information submitted in this application is accurate and truthful to the best of my knowledge. <span class="required-star">*</span></span>
+          </label>
+
+          <label class="choice-item">
+            <input type="checkbox" id="confirmConsent" name="confirmConsent" required />
+            <span>I consent to The Steam African Academy storing and reviewing my details for recruitment and team coordination purposes. <span class="required-star">*</span></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Submit & Reset Controls -->
+      <div class="submit-bar">
+        <button type="submit" class="btn-submit">Submit Vacancy Application</button>
+        <button type="reset" class="btn-reset" id="resetBtn">Clear Form</button>
+      </div>
+
+      <!-- Submission Status Message -->
+      <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 The Steam African Academy &bull; Operated under The Steam &bull; Enquiries: thesteam.aa@gmail.com
+  </footer>
+
+  <script>
+    (function () {
+      /* =========================================
+         1. PERSISTENT LIGHT / DARK MODE TOGGLE
+         ========================================= */
+      const rootEl = document.documentElement;
+      const toggleBtn = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+      const STORAGE_KEY = "steam_academy_theme";
+
+      function applyTheme(theme) {
+        rootEl.setAttribute("data-theme", theme);
+        if (theme === "dark") {
+          themeIcon.textContent = "☀️";
+          themeLabel.textContent = "Light Mode";
+        } else {
+          themeIcon.textContent = "🌙";
+          themeLabel.textContent = "Dark Mode";
+        }
+      }
+
+      const savedTheme = localStorage.getItem(STORAGE_KEY) || "light";
+      applyTheme(savedTheme);
+
+      toggleBtn.addEventListener("click", function () {
+        const current = rootEl.getAttribute("data-theme");
+        const next = current === "dark" ? "light" : "dark";
+        localStorage.setItem(STORAGE_KEY, next);
+        applyTheme(next);
+      });
+
+      /* =========================================
+         2. CONDITIONAL MEDIA FIELD VISIBILITY
+         ========================================= */
+      const roleCheckboxes = document.querySelectorAll('input[name="roles"]');
+      const mediaBox = document.getElementById("mediaConditionalBox");
+
+      function updateConditionalFields() {
+        const mediaSelected = Array.from(roleCheckboxes).some(
+          (cb) => cb.checked && cb.dataset.track === "media"
+        );
+        mediaBox.classList.toggle("visible", mediaSelected);
+      }
+
+      roleCheckboxes.forEach((cb) => cb.addEventListener("change", updateConditionalFields));
+
+      /* =========================================
+         3. LIVE GOOGLE APPS SCRIPT SUBMISSION
+         ========================================= */
+      const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzgISZqBOxfVbfaRbxHEnZlBhqoyHrGi-rxFwqlb0RpOZ0xT_jCuyXu92Q6ykdWFNTLZg/exec";
+      const form = document.getElementById("vacancyForm");
+      const submitBtn = form.querySelector(".btn-submit");
+      const statusBanner = document.getElementById("statusBanner");
+      const resetBtn = document.getElementById("resetBtn");
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const checkedRoles = Array.from(roleCheckboxes)
+          .filter((cb) => cb.checked)
+          .map((cb) => cb.value);
+
+        if (checkedRoles.length === 0) {
+          alert("Please select at least one Role / Track in Section 2.");
+          return;
+        }
+
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        const formData = new FormData(form);
+        const payload = {
+          fullName: formData.get("fullName"),
+          titlePrefix: formData.get("titlePrefix"),
+          email: formData.get("email"),
+          phone: formData.get("phone"),
+          location: formData.get("location"),
+          status: formData.get("status"),
+          institution: formData.get("institution"),
+          roles: checkedRoles.join(", "),
+          engagementType: formData.get("engagementType"),
+          weeklyHours: formData.get("weeklyHours"),
+          schedule: formData.getAll("schedule").join(", "),
+          qualification: formData.get("qualification"),
+          subjects: formData.get("subjects"),
+          mediaGear: formData.get("mediaGear"),
+          skills: formData.getAll("skills").join(", "),
+          tools: formData.getAll("tools").join(", "),
+          motivation: formData.get("motivation"),
+          experience: formData.get("experience"),
+          portfolioLink: formData.get("portfolioLink"),
+          reference: formData.get("reference")
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting Application...";
+
+        try {
+          await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+
+          statusBanner.innerHTML =
+            "<strong>Application Submitted:</strong> Thank you, <strong>" +
+            payload.fullName +
+            "</strong>. Your application for <em>" +
+            payload.roles +
+            "</em> has been recorded. A confirmation email has been sent to <strong>" +
+            payload.email +
+            "</strong>.";
+          statusBanner.classList.add("visible");
+          form.reset();
+          mediaBox.classList.remove("visible");
+          statusBanner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } catch (error) {
+          alert("Network error while submitting your application. Please check your connection and try again.");
+          console.error(error);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Submit Vacancy Application";
+        }
+      });
+
+      resetBtn.addEventListener("click", function () {
+        statusBanner.classList.remove("visible");
+        mediaBox.classList.remove("visible");
+      });
+    })();
+  </script>
+</body>
+</html>
