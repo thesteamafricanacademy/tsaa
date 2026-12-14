@@ -477,72 +477,99 @@
     }
 
     /* Homepage Auto-Scrolling Highlights Strip */
-    .highlights-marquee-shell {
-      position: relative;
-      overflow: hidden;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 1rem 0;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-    }
+.highlights-marquee-shell {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1rem 0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
 
-    .highlights-marquee-shell::before,
-    .highlights-marquee-shell::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 44px;
-      z-index: 2;
-      pointer-events: none;
-    }
+.highlights-marquee-shell::before,
+.highlights-marquee-shell::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  z-index: 2;
+  pointer-events: none;
+}
 
-    .highlights-marquee-shell::before {
-      left: 0;
-      background: linear-gradient(90deg, var(--surface), transparent);
-    }
+.highlights-marquee-shell::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--surface), transparent);
+}
 
-    .highlights-marquee-shell::after {
-      right: 0;
-      background: linear-gradient(270deg, var(--surface), transparent);
-    }
+.highlights-marquee-shell::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--surface), transparent);
+}
 
-    .highlights-track {
-      display: flex;
-      width: max-content;
-      gap: 1rem;
-      padding: 0 0.5rem;
-      animation: marqueeRightToLeft 120s linear infinite; /*change _s to higher for slower speed*/
-    }
+.highlights-track {
+  display: flex;
+  width: max-content;
+  gap: 1rem;
+  padding: 0 0.5rem;
+  will-change: transform;
+  animation: marqueeRightToLeft 360s linear infinite; /* increase seconds for slower speed */
+}
 
-    .highlights-marquee-shell:hover .highlights-track,
-    .highlights-marquee-shell:focus-within .highlights-track {
-      animation-play-state: paused;
-    }
+.highlights-marquee-shell:hover .highlights-track,
+.highlights-marquee-shell:focus-within .highlights-track {
+  animation-play-state: paused;
+}
 
-    .highlight-slide {
-      flex: 0 0 auto;
-      width: clamp(250px, 32vw, 340px);
-      height: 205px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #090d16;
-      position: relative;
-    }
+.highlight-slide {
+  flex: 0 0 auto;
+  width: clamp(250px, 32vw, 340px);
+  height: 205px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #090d16;
+  position: relative;
+}
 
-    .highlight-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
+.highlight-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
 
-    .highlight-slide:hover img {
-      transform: scale(1.03);
-    }
+.highlight-slide:hover img,
+.highlight-slide:focus-within img {
+  transform: scale(1.04);
+}
+
+@keyframes marqueeRightToLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlights-track {
+    animation: none;
+  }
+
+  .highlight-slide img {
+    transition: none;
+  }
+
+  .highlight-slide:hover img,
+  .highlight-slide:focus-within img {
+    transform: none;
+  }
+}
+
 
     /* Buttons */
     .btn {
