@@ -319,15 +319,6 @@
       }
     }
 
-    @keyframes marqueeRightToLeft {
-      0% {
-        transform: translateX(0);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
-    }
-
     .subpage-bar {
       display: none;
       align-items: center;
@@ -476,72 +467,96 @@
       display: block;
     }
 
-    /* Homepage Auto-Scrolling Highlights Strip */
-    .highlights-marquee-shell {
+    /* Homepage Crossfade Highlights Slideshow */
+    .highlights-slideshow-shell {
       position: relative;
+      width: 100%;
+      height: clamp(260px, 46vw, 440px);
       overflow: hidden;
       border-radius: var(--radius);
-      background: var(--surface);
+      background: #090d16;
       border: 1px solid var(--border);
-      padding: 1rem 0;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-    }
-
-    .highlights-marquee-shell::before,
-    .highlights-marquee-shell::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 44px;
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    .highlights-marquee-shell::before {
-      left: 0;
-      background: linear-gradient(90deg, var(--surface), transparent);
-    }
-
-    .highlights-marquee-shell::after {
-      right: 0;
-      background: linear-gradient(270deg, var(--surface), transparent);
-    }
-
-    .highlights-track {
-      display: flex;
-      width: max-content;
-      gap: 1rem;
-      padding: 0 0.5rem;
-      animation: marqueeRightToLeft 120s linear infinite; /*change _s to higher for slower speed*/
-    }
-
-    .highlights-marquee-shell:hover .highlights-track,
-    .highlights-marquee-shell:focus-within .highlights-track {
-      animation-play-state: paused;
+      box-shadow: var(--shadow);
     }
 
     .highlight-slide {
-      flex: 0 0 auto;
-      width: clamp(250px, 32vw, 340px);
-      height: 205px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.85s ease-in-out, visibility 0.85s ease-in-out;
       background: #090d16;
-      position: relative;
+      padding: 0.75rem;
+    }
+
+    .highlight-slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 1;
     }
 
     .highlight-slide img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
-      transition: transform 2.35s ease; /*i changed from 0.35*/
+      border-radius: 10px;
     }
 
-    .highlight-slide:hover img {
-      transform: scale(1.03);
+    /* Hovering "View More" button directly over each highlight image */
+    .highlight-view-more-btn {
+      position: absolute;
+      right: 1.35rem;
+      bottom: 1.35rem;
+      z-index: 3;
+      background: rgba(9, 13, 22, 0.78);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      opacity: 0.92;
+      transition: opacity 0.2s ease, transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .highlight-slide:hover .highlight-view-more-btn,
+    .highlight-view-more-btn:focus-visible {
+      opacity: 1;
+      background: var(--logo-blue);
+      border-color: var(--logo-blue);
+      color: #ffffff;
+    }
+
+    .highlights-dots {
+      position: absolute;
+      left: 1rem;
+      bottom: 1.25rem;
+      z-index: 4;
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .highlight-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.4);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.25s ease, width 0.25s ease;
+    }
+
+    .highlight-dot.active {
+      background: #ffffff;
+      width: 22px;
     }
 
     /* Buttons */
@@ -676,6 +691,31 @@
       gap: 1.25rem;
     }
 
+    /* Masonry / Variable-Sized Tile Layout for Media Posts */
+    .media-masonry-grid {
+      column-count: 3;
+      column-gap: 1.25rem;
+    }
+
+    @media (max-width: 1024px) {
+      .media-masonry-grid {
+        column-count: 2;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .media-masonry-grid {
+        column-count: 1;
+      }
+    }
+
+    .media-masonry-grid .card.media-post-card {
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+      margin-bottom: 1.25rem;
+      width: 100%;
+    }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -695,6 +735,15 @@
       cursor: pointer;
       display: flex;
       flex-direction: column;
+    }
+
+    .card.media-post-card.tile-compact {
+      padding: 1.15rem;
+    }
+
+    .card.media-post-card.tile-feature {
+      padding: 1.65rem;
+      border-top: 4px solid var(--logo-blue);
     }
 
     .card h3 {
@@ -800,9 +849,23 @@
       margin-bottom: 0.9rem;
     }
 
-    .media-post-body.clamped {
+    .media-post-body.clamped-short {
       display: -webkit-box;
-      -webkit-line-clamp: 4;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .media-post-body.clamped-medium {
+      display: -webkit-box;
+      -webkit-line-clamp: 5;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .media-post-body.clamped-tall {
+      display: -webkit-box;
+      -webkit-line-clamp: 9;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
@@ -1083,6 +1146,16 @@
       display: block;
       border-radius: 12px;
       margin-bottom: 0.85rem;
+    }
+
+    .media-picture.tall-tile {
+      max-height: 440px;
+      object-fit: cover;
+    }
+
+    .media-picture.compact-tile {
+      max-height: 200px;
+      object-fit: cover;
     }
 
     .media-status-banner {
@@ -1417,18 +1490,11 @@
         </div>
       </div>
 
-      <!-- AUTO-SCROLLING HIGHLIGHTS SECTION (Right to Left from Repo Pictures) -->
+      <!-- AUTO-FADING HIGHLIGHTS SLIDESHOW (3.5s per highlight, full image in frame, View More over each image) -->
       <div class="section" id="homepageHighlightsSection">
-        <div class="section-head">
-          <div>
-            <h2>Highlights</h2>
-            <p>Recent moments, sessions, and visual updates from across the Academy.</p>
-          </div>
-          <button type="button" class="btn btn-outline" id="highlightsViewMoreBtn" data-nav="media">View More &rarr;</button>
-        </div>
-
-        <div class="highlights-marquee-shell" aria-label="Academy Highlights Gallery">
-          <div class="highlights-track" id="highlightsTrack"></div>
+        <div class="highlights-slideshow-shell" id="highlightsSlideshow" aria-label="Academy Highlights Gallery">
+          <div id="highlightsTrack"></div>
+          <div class="highlights-dots" id="highlightsDots" aria-hidden="true"></div>
         </div>
       </div>
 
@@ -1646,6 +1712,7 @@
           <p>News, documentaries, and academic reflections from our team to you.</p>
         </div>
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" id="shuffleMediaBtn" title="Shuffle media tiles">Shuffle Tiles</button>
           <button type="button" class="btn btn-outline" id="toggleTeamLoginBtn">Sign In</button>
         </div>
       </div>
@@ -1659,7 +1726,7 @@
       </div>
 
       <p class="media-status-banner" id="mediaStatusBanner">Loading media posts...</p>
-      <div class="grid-2" id="mediaFeedGrid"></div>
+      <div class="media-masonry-grid" id="mediaFeedGrid"></div>
     </section>
 
     <!-- VIEW 5: VACANCY (Button 6 in Main Navigation — Full Integrated Vacancy Form) -->
@@ -2278,14 +2345,12 @@
     (function () {
       /* =====================================================================
          1. REPOSITORY ASSETS & LINKS CONFIGURATION
-            Update these relative paths to match files uploaded in your repo.
          ===================================================================== */
       const REPOSITORY_ASSETS = {
         logoPng: "logo.png",
         heroBackdropImage: "hero.jpg",
         heroShowcaseImage: "hero.jpg",
 
-        // Homepage Auto-Scrolling Highlights (add your highlight picture paths from your repo):
         highlights: [
           "highlight-1.png",
           "highlight-2.png",
@@ -2294,7 +2359,6 @@
           "hero.jpg"
         ],
 
-        // Policies and Guidelines
         policies: {
           tutorials: "docs/tutorials-policy-guidelines.pdf",
           publishing: "docs/publishing-policy-guidelines.pdf",
@@ -2302,7 +2366,6 @@
           mainPrivacyPolicy: "docs/main-privacy-policy.pdf"
         },
 
-        // Published Research Papers & Articles (upload PDFs into your repository e.g. papers/...)
         researchPapers: [
           {
             title: "Human-Above-AI Scholarship in African Higher Education",
@@ -2314,7 +2377,6 @@
           }
         ],
 
-        // Team Leadership
         teamLeaders: [
           {
             name: "Survice Mokwena",
@@ -2371,7 +2433,6 @@
           .replace(/'/g, "&#39;");
       }
 
-      // Preserves exact spacing, line breaks, and safe formatting tags (b, strong, i, em, u, span font classes, br, p, div)
       function sanitizeFormattedHtml(rawHtml) {
         const template = document.createElement("template");
         template.innerHTML = String(rawHtml || "");
@@ -2393,15 +2454,10 @@
             inner += cleanNode(child);
           });
 
-          if (tag === "BR") {
-            return "<br>";
-          }
-          if (tag === "DIV" || tag === "P") {
-            return inner + "\n";
-          }
-          if (!allowedTags.has(tag)) {
-            return inner;
-          }
+          if (tag === "BR") return "<br>";
+          if (tag === "DIV" || tag === "P") return inner + "\n";
+          if (!allowedTags.has(tag)) return inner;
+
           if (tag === "SPAN") {
             const validCls = Array.from(node.classList).filter((c) => allowedClasses.has(c));
             const styleAttr = node.getAttribute("style") || "";
@@ -2474,7 +2530,7 @@
       });
 
       /* =====================================================================
-         4. APPLY REPOSITORY IMAGES, HIGHLIGHTS MARQUEE & POLICY LINKS
+         4. APPLY REPOSITORY IMAGES, HIGHLIGHTS SLIDESHOW & POLICY LINKS
          ===================================================================== */
       const headerLogoImg = document.getElementById("headerLogoImg");
       const headerBrandWordmark = document.getElementById("headerBrandWordmark");
@@ -2486,22 +2542,14 @@
         if (!imgEl || !REPOSITORY_ASSETS.logoPng) return;
         imgEl.onload = () => {
           imgEl.classList.add("loaded");
-          if (wrapperEl) {
-            wrapperEl.classList.add("loaded");
-          }
-          if (wordmarkEl) {
-            wordmarkEl.classList.add("hidden-by-logo");
-          }
+          if (wrapperEl) wrapperEl.classList.add("loaded");
+          if (wordmarkEl) wordmarkEl.classList.add("hidden-by-logo");
         };
         imgEl.onerror = () => {
           imgEl.classList.remove("loaded");
           imgEl.style.display = "none";
-          if (wrapperEl) {
-            wrapperEl.classList.remove("loaded");
-          }
-          if (wordmarkEl) {
-            wordmarkEl.classList.remove("hidden-by-logo");
-          }
+          if (wrapperEl) wrapperEl.classList.remove("loaded");
+          if (wordmarkEl) wordmarkEl.classList.remove("hidden-by-logo");
         };
         imgEl.src = REPOSITORY_ASSETS.logoPng;
       }
@@ -2531,28 +2579,84 @@
         );
       }
 
-      // Render Homepage Auto-Scrolling Highlights Marquee (Right to Left from Repo Pictures)
+      // Render Homepage Auto-Fading Highlights Slideshow (3.5s per slide, full image in frame, View More over each image)
       const highlightsTrack = document.getElementById("highlightsTrack");
+      const highlightsDots = document.getElementById("highlightsDots");
+      const highlightsSlideshow = document.getElementById("highlightsSlideshow");
       const homepageHighlightsSection = document.getElementById("homepageHighlightsSection");
       const highlightImages = Array.isArray(REPOSITORY_ASSETS.highlights)
         ? REPOSITORY_ASSETS.highlights.filter(Boolean)
         : [];
 
       if (highlightsTrack && highlightImages.length > 0) {
-        const loopList = [...highlightImages, ...highlightImages];
-        loopList.forEach((imgPath, index) => {
+        const slides = [];
+        const dots = [];
+        let currentSlide = 0;
+        let slideTimer = null;
+        const SLIDE_INTERVAL_MS = 3500;
+
+        function showSlide(index) {
+          slides.forEach((s, i) => s.classList.toggle("active", i === index));
+          dots.forEach((d, i) => d.classList.toggle("active", i === index));
+          currentSlide = index;
+        }
+
+        function startSlideshow() {
+          stopSlideshow();
+          if (slides.length <= 1) return;
+          slideTimer = setInterval(() => {
+            showSlide((currentSlide + 1) % slides.length);
+          }, SLIDE_INTERVAL_MS);
+        }
+
+        function stopSlideshow() {
+          if (slideTimer) {
+            clearInterval(slideTimer);
+            slideTimer = null;
+          }
+        }
+
+        highlightImages.forEach((imgPath, index) => {
           const slide = document.createElement("div");
-          slide.className = "highlight-slide";
+          slide.className = "highlight-slide" + (index === 0 ? " active" : "");
+
           const img = document.createElement("img");
           img.src = imgPath;
-          img.alt = `The Steam African Academy Highlight ${(index % highlightImages.length) + 1}`;
-          img.loading = "lazy";
+          img.alt = `The Steam African Academy Highlight ${index + 1}`;
           img.onerror = () => {
-            slide.style.display = "none";
+            slide.remove();
+            if (dots[index]) dots[index].remove();
           };
+
+          const viewMoreBtn = document.createElement("button");
+          viewMoreBtn.type = "button";
+          viewMoreBtn.className = "btn btn-sm highlight-view-more-btn";
+          viewMoreBtn.setAttribute("data-nav", "media");
+          viewMoreBtn.innerHTML = "View More &rarr;";
+
           slide.appendChild(img);
+          slide.appendChild(viewMoreBtn);
           highlightsTrack.appendChild(slide);
+          slides.push(slide);
+
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "highlight-dot" + (index === 0 ? " active" : "");
+          dot.setAttribute("aria-label", `View highlight ${index + 1}`);
+          dot.addEventListener("click", () => {
+            showSlide(index);
+            startSlideshow();
+          });
+          highlightsDots.appendChild(dot);
+          dots.push(dot);
         });
+
+        if (highlightsSlideshow) {
+          highlightsSlideshow.addEventListener("mouseenter", stopSlideshow);
+          highlightsSlideshow.addEventListener("mouseleave", startSlideshow);
+        }
+
+        startSlideshow();
       } else if (homepageHighlightsSection) {
         homepageHighlightsSection.style.display = "none";
       }
@@ -2582,7 +2686,7 @@
       });
 
       /* =====================================================================
-         5. LIGHT / DARK MODE PERSISTENCE (Sun & Moon Icon Next to Logo)
+         5. LIGHT / DARK MODE PERSISTENCE
          ===================================================================== */
       const themeToggleBtn = document.getElementById("themeToggleBtn");
       const SUN_ICON = "&#9728;";
@@ -2673,14 +2777,14 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      document.querySelectorAll("[data-nav]").forEach((el) => {
-        el.addEventListener("click", (e) => {
-          const target = el.getAttribute("data-nav");
-          if (target) {
-            e.preventDefault();
-            switchView(target);
-          }
-        });
+      document.addEventListener("click", (e) => {
+        const navEl = e.target.closest("[data-nav]");
+        if (!navEl) return;
+        const target = navEl.getAttribute("data-nav");
+        if (target && views[target]) {
+          e.preventDefault();
+          switchView(target);
+        }
       });
 
       /* =====================================================================
@@ -2943,8 +3047,8 @@
       });
 
       /* =====================================================================
-         9. MEDIA HUB (Preserved Spacing, Rich Formatting, Read More Reader,
-            & "Create Post" Button After Team Sign-In)
+         9. MEDIA HUB (Masonry Tile Shuffling by Length & Width, Rich Text,
+            Read More Reader, & Team Sign-In)
          ===================================================================== */
       const STORAGE_POSTS_KEY = "tsaa_media_posts_v1";
       const DEFAULT_POSTS = [
@@ -2955,7 +3059,7 @@
           title: "How Social Media Shapes the Brain and Social Well-Being",
           body: "An introductory conversation on the overuse of social media and its effects on the mind and interaction with others.",
           mediaUrl: "https://youtu.be/V7XEMsnl_9Y?si=p-xWH0rFX5TNsdBH"
-        },
+        }
       ];
 
       let activePosts = [];
@@ -3031,6 +3135,31 @@
         } catch (_) {}
       }
 
+      function shuffleArray(list) {
+        const arr = list.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function getTileSizeProfile(post, index) {
+        const plainLen = (post.body || "").replace(/<[^>]*>/g, "").trim().length;
+        const hasMedia = Boolean(post.mediaUrl);
+
+        if (!hasMedia && plainLen > 420) {
+          return { cardClass: "tile-feature", clampClass: "clamped-tall", imgClass: "" };
+        }
+        if (post.type === "picture" && (index % 3 === 0)) {
+          return { cardClass: "tile-feature", clampClass: "clamped-short", imgClass: "tall-tile" };
+        }
+        if (plainLen < 140) {
+          return { cardClass: "tile-compact", clampClass: "clamped-short", imgClass: "compact-tile" };
+        }
+        return { cardClass: "", clampClass: "clamped-medium", imgClass: "" };
+      }
+
       function toYouTubeEmbedUrl(url) {
         if (!url) return "";
         try {
@@ -3102,9 +3231,10 @@
           return;
         }
 
-        filtered.forEach((post) => {
+        filtered.forEach((post, index) => {
+          const profile = getTileSizeProfile(post, index);
           const article = document.createElement("article");
-          article.className = "card media-post-card";
+          article.className = `card media-post-card ${profile.cardClass}`.trim();
           article.setAttribute("tabindex", "0");
           article.setAttribute("role", "button");
           article.setAttribute("aria-label", `Read post: ${post.title}`);
@@ -3128,7 +3258,7 @@
             tagClass = "tag-coral";
             tagLabel = "Photography";
             if (post.mediaUrl) {
-              mediaHtml = `<img class="media-picture" src="${escapeHtml(post.mediaUrl)}" alt="${escapeHtml(post.title)}" onerror="this.style.display='none'" />`;
+              mediaHtml = `<img class="media-picture ${profile.imgClass}" src="${escapeHtml(post.mediaUrl)}" alt="${escapeHtml(post.title)}" onerror="this.style.display='none'" />`;
             }
           }
 
@@ -3141,17 +3271,14 @@
             <span class="tag ${tagClass}">${tagLabel}</span>
             ${mediaHtml}
             <h3>${escapeHtml(post.title)}</h3>
-            <div class="media-post-body clamped">${formattedBodyHtml}</div>
+            <div class="media-post-body ${profile.clampClass}">${formattedBodyHtml}</div>
             <div class="media-card-footer">
               <span style="font-size:0.82rem; color:var(--muted);">${metaLine}</span>
               <button type="button" class="btn btn-outline btn-sm read-more-post-btn">Read More</button>
             </div>
           `;
 
-          article.addEventListener("click", () => {
-            openMediaPostReader(post);
-          });
-
+          article.addEventListener("click", () => openMediaPostReader(post));
           article.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
@@ -3163,12 +3290,17 @@
         });
       }
 
+      document.getElementById("shuffleMediaBtn").addEventListener("click", () => {
+        activePosts = shuffleArray(activePosts);
+        renderMediaFeed();
+      });
+
       async function loadSharedMediaPosts() {
         mediaStatusBanner.textContent = "Syncing shared posts...";
         const fallbackPosts = loadCachedPosts();
 
         if (!MEDIA_WEB_APP_URL) {
-          activePosts = fallbackPosts;
+          activePosts = shuffleArray(fallbackPosts);
           mediaStatusBanner.textContent = "Showing saved posts.";
           renderMediaFeed();
           return;
@@ -3176,9 +3308,7 @@
 
         try {
           const response = await fetch(MEDIA_WEB_APP_URL, { cache: "no-store" });
-          if (!response.ok) {
-            throw new Error("Feed request failed.");
-          }
+          if (!response.ok) throw new Error("Feed request failed.");
           const data = await response.json();
           const remoteList = Array.isArray(data)
             ? data
@@ -3187,15 +3317,15 @@
               : [];
 
           if (remoteList.length > 0) {
-            activePosts = remoteList.map(normalizePostItem);
+            activePosts = shuffleArray(remoteList.map(normalizePostItem));
             saveCachedPosts(activePosts);
-            mediaStatusBanner.textContent = `Showing ${activePosts.length} shared post(s).`;
+            mediaStatusBanner.textContent = `Showing ${activePosts.length} shared post(s) in shuffled masonry layout.`;
           } else {
-            activePosts = fallbackPosts;
+            activePosts = shuffleArray(fallbackPosts);
             mediaStatusBanner.textContent = "Showing available posts";
           }
         } catch (_) {
-          activePosts = fallbackPosts;
+          activePosts = shuffleArray(fallbackPosts);
           mediaStatusBanner.textContent = "Showing available posts";
         }
 
@@ -3211,7 +3341,7 @@
         });
       });
 
-      activePosts = loadCachedPosts();
+      activePosts = shuffleArray(loadCachedPosts());
       renderMediaFeed();
       loadSharedMediaPosts();
 
@@ -3220,9 +3350,7 @@
       const postFontStyleSelect = document.getElementById("postFontStyleSelect");
 
       document.querySelectorAll("[data-format-cmd]").forEach((btn) => {
-        btn.addEventListener("mousedown", (e) => {
-          e.preventDefault();
-        });
+        btn.addEventListener("mousedown", (e) => e.preventDefault());
         btn.addEventListener("click", () => {
           const cmd = btn.getAttribute("data-format-cmd");
           postBodyEditor.focus();
@@ -3253,7 +3381,7 @@
         postFontStyleSelect.value = "";
       });
 
-      // Team Login via existing Web App Script + Google Sheets ("login details": Col A = username, Col B = Password)
+      // Team Login via existing Web App Script + Google Sheets
       const toggleTeamLoginBtn = document.getElementById("toggleTeamLoginBtn");
       const teamLoginForm = document.getElementById("teamLoginForm");
       const teamLoginFormWrap = document.getElementById("teamLoginFormWrap");
@@ -3372,9 +3500,7 @@
         }
 
         const csvResponse = await fetch(GOOGLE_SHEETS_LOGIN_CSV_URL, { cache: "no-store" });
-        if (!csvResponse.ok) {
-          throw new Error("Could not verify login details.");
-        }
+        if (!csvResponse.ok) throw new Error("Could not verify login details.");
         const csvText = await csvResponse.text();
         if (csvText.trim().startsWith("<!DOCTYPE html") || csvText.includes("ServiceLogin")) {
           throw new Error("Unable to read details.");
@@ -3395,9 +3521,7 @@
 
         try {
           const isValid = await authenticateTeamMember(username, password);
-          if (!isValid) {
-            throw new Error("Invalid username or password.");
-          }
+          if (!isValid) throw new Error("Invalid username or password.");
 
           authenticatedUser = username;
           toggleTeamLoginBtn.textContent = "+ Create Post";
@@ -3507,9 +3631,7 @@
               })
             });
 
-            if (!response.ok) {
-              throw new Error("Could not reach the publishing script.");
-            }
+            if (!response.ok) throw new Error("Could not reach the publishing script.");
           }
 
           activePosts.unshift(newPost);
